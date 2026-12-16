@@ -370,51 +370,17 @@ function commaInteger(value) {
 }
 
 function exactAnchorFormula(value) {
-  if (bellFormulaCache.has(value)) return bellFormulaCache.get(value);
-  const target = BigInt(value);
-  const digits = value.length;
-  let best = null;
+  // Use the nearest lower power of ten as an exact, compact anchor.
+  // This is string-based, so even millions-of-digits values do not require
+  // constructing enormous BigInts or searching millions of factorials/powers.
+  if (!/^\\d+$/.test(value) || value.length < 2) return value;
 
-  function consider(anchor, label) {
-    const offset = target - anchor;
-    const distance = offset < 0n ? -offset : offset;
-    if (best === null || distance < best.distance) {
-      best = { label, offset, distance };
-    }
-  }
+  const firstDigit = Number(value[0]);
+  const offsetFirstDigit = String(firstDigit - 1);
+  const offsetTail = value.slice(1);
+  const offset = (offsetFirstDigit + offsetTail).replace(/^0+(?=\\d)/, "");
 
-  // Compare every factorial up to and just beyond the target.
-  let factorial = 1n;
-  for (let k = 2; ; k++) {
-    factorial *= BigInt(k);
-    consider(factorial, String(k) + "!");
-    if (factorial > target) break;
-  }
-
-  // Find the nearest exact integer power a^b for each possible exponent.
-  let minimumPower = 1n;
-  for (let exponent = 1; ; exponent++) {
-    minimumPower *= 2n;
-    if (minimumPower > target) break;
-    if (exponent < 2) continue;
-
-    let low = 2n;
-    let high = 10n ** BigInt(Math.ceil(digits / exponent) + 1);
-    while (low <= high) {
-      const middle = (low + high) / 2n;
-      if (bigIntPower(middle, exponent) <= target) low = middle + 1n;
-      else high = middle - 1n;
-    }
-
-    if (high >= 2n) consider(bigIntPower(high, exponent), high.toString() + "^" + exponent);
-    if (low >= 2n) consider(bigIntPower(low, exponent), low.toString() + "^" + exponent);
-  }
-
-  let result = best.label;
-  if (best.offset > 0n) result += " + " + commaInteger(best.offset);
-  else if (best.offset < 0n) result += " − " + commaInteger(-best.offset);
-  bellFormulaCache.set(value, result);
-  return result;
+  return "10^" + (value.length - 1) + " + " + offset;
 }
 
 function displayValue(record) {
