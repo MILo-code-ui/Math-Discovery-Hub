@@ -100,9 +100,9 @@ inline bool kaprekar(uint64_t n) {
     cpp_int sq = cpp_int(n) * n;
     std::string s = sq.convert_to<std::string>();
     for (std::size_t i = 1; i < s.size(); ++i) {
-        uint64_t a = std::stoull(s.substr(0, i));
-        uint64_t b = std::stoull(s.substr(i));
-        if (b && a + b == n) return true;
+        cpp_int a(s.substr(0, i));
+        cpp_int b(s.substr(i));
+        if (b != 0 && a + b == n) return true;
     }
     return false;
 }
@@ -171,12 +171,12 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
         else if (id == "powerful") { accept=powerful(n); v=n; }
         else if (id == "smooth") { accept=smooth5(n); v=n; }
         else if (id == "highly_composite") { uint64_t score=divisor_count(n); accept=score>bestScore; if(accept) bestScore=score; v=n; note="Record-holders for the number of positive divisors."; }
-        else if (id == "highly_abundant" || id == "colossally_abundant") { uint64_t score=divisor_sum(n)+n; accept=score>bestScore; if(accept) bestScore=score; v=n; note=(id=="highly_abundant"?"Record-holders for proper-divisor sum.":"Record-holders for proper-divisor sum; candidate screen, not a proof of colossally-abundant status."); }
+        else if (id == "highly_abundant" || id == "colossally_abundant") { uint64_t proper=divisor_sum(n); uint64_t score=(proper>UINT64_MAX-n)?UINT64_MAX:proper+n; accept=score>bestScore; if(accept) bestScore=score; v=n; note=(id=="highly_abundant"?"Record-holders for the sum of all positive divisors.":"Record-holders for divisor-sum ratio; candidate screen, not a proof of colossally-abundant status."); }
         else if (id == "harshad") { unsigned s=digit_sum(n); accept=s && n%s==0; v=n; }
         else if (id == "palindrome") { accept=palindrome(n); v=n; }
         else if (id == "kaprekar") { accept=kaprekar(n); v=n; }
         else if (id == "evil" || id == "odious") { unsigned ones=0; for(uint64_t x=n;x;x>>=1) ones+=x&1; accept=(id=="evil")?(ones%2==0):(ones%2==1); v=n; }
-        else if (id == "pythagorean") { accept=false; for(uint64_t a=1;a<n && !accept;++a) for(uint64_t b=a;b<n && b<=UINT64_MAX/(b?b:1);++b) { if(a>UINT64_MAX/a || b>UINT64_MAX/b) continue; uint64_t c2=a*a+b*b; uint64_t c=static_cast<uint64_t>(std::sqrt(static_cast<long double>(c2))); if(c*c==c2 && c==n){accept=true;v=n;break;} } if(!accept) v=n; }
+        else if (id == "pythagorean") { accept=false; if(n<=3000000000ULL){ uint64_t c2=n*n; for(uint64_t a=1;a<n && !accept;++a){ uint64_t b2=c2-a*a; uint64_t b=static_cast<uint64_t>(std::sqrt(static_cast<long double>(b2))); if(b>=a && b*b==b2){accept=true;v=n;} } } if(!accept) v=n; note="Hypotenuse values of integer Pythagorean triples; search uses an O(n) bounded scan."; }
         else if (id == "egyptian") { v=1; latest="1/"+std::to_string(n); accept=true; note="Unit fraction 1/n; this family records exact Egyptian unit fractions, not a prime search."; }
         else if (id == "partitions") { if(n>500){--n;break;} std::vector<cpp_int> p(n+1); p[0]=1; for(uint64_t x=1;x<=n;++x) for(uint64_t k=1;;++k){uint64_t g1=k*(3*k-1)/2,g2=k*(3*k+1)/2;if(g1>x)break;int sign=(k%2)?1:-1;p[x]+=sign*p[x-g1];if(g2<=x)p[x]+=sign*p[x-g2];} v=p[n]; }
         else if (id == "continued_fraction") { cpp_int p0=0,p1=1,q0=1,q1=0; for(uint64_t i=0;i<n;++i){cpp_int p=2*p1+p0,q=2*q1+q0;p0=p1;p1=p;q0=q1;q1=q;} v=p1; latest=p1.convert_to<std::string>()+"/"+q1.convert_to<std::string>(); note="Numerators of convergents to sqrt(2); status value is numerator/denominator."; }
