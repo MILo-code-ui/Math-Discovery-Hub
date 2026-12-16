@@ -205,10 +205,8 @@ a { color: var(--cyan); }
 
 <div class="notice">
   <strong>Automatic start is enabled.</strong>
-  GitHub Actions is scheduled to run every 5 minutes (the fastest supported interval).
-  GitHub may delay or skip scheduled starts during busy periods.
-  Each run is a short batch, not an uninterrupted 24/7 process.
-  Use OPEN / RUN WORKFLOW to start one manually in GitHub Actions.
+  GitHub starts the workflow on its supported 5-minute schedule. Each workflow performs five search cycles, targeting one cycle every 60 seconds.
+  GitHub may delay scheduled starts or cycles. Use OPEN / RUN WORKFLOW to start one manually in GitHub Actions.
 </div>
 
 <div class="toolbar">
@@ -352,6 +350,16 @@ function escapeHTML(value) {
   }[c]));
 }
 
+// Use compact mathematical notation for very large factorial values.
+function displayValue(record) {
+  const n = Number(record.index);
+  if (Number.isSafeInteger(n) && n >= 0) {
+    if (record.family === "factorial") return `${n}!`;
+    if (record.family === "factorial_pm1") return `${n}! + 1`;
+  }
+  return record.value ?? "No value reported";
+}
+
 async function loadFamily(family) {
   if (!owner || !repo) {
     return {
@@ -452,7 +460,7 @@ function render() {
         <div class="value">
           ${x.missing
             ? "No result file available yet."
-            : escapeHTML(x.value ?? "No value reported")}
+            : escapeHTML(displayValue(x))}
         </div>
 
         <div class="muted">
