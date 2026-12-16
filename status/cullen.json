@@ -1,10 +1,10 @@
 {
   "family": "cullen",
   "name": "Cullen Numbers",
-  "index": 225,
-  "value": "12131976000217787907600156789158833803136714990143257616496624612147201",
-  "digits": 71,
+  "index": 250,
+  "value": "452312848583266388373324160190187140051835877600158453279131187530910662656001",
+  "digits": 78,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797457249
+  "updated_at_utc": 1797457309
 }
