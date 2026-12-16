@@ -32,46 +32,82 @@ jobs:
       - name: Prepare folders
         run: mkdir -p bin status checkpoints
 
-      - name: Compile every engine
+      - name: Compile all 50 engines
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
           sources=(engines/*.cpp)
-          if [ ${#sources[@]} -eq 0 ]; then
-            echo "ERROR: No C++ engine files found in engines/."
+          if [ "${#sources[@]}" -ne 50 ]; then
+            echo "ERROR: Expected 50 C++ engines, found ${#sources[@]}."
             exit 1
           fi
-          printf 'Found %s engine(s).\n' "${#sources[@]}"
           for source in "${sources[@]}"; do
             name="$(basename "$source" .cpp)"
-            echo "::group::Compile $name"
+            echo "Compiling $name"
             g++ -std=c++17 -O1 -Wall -Wextra "$source" -o "bin/$name"
-            echo "::endgroup::"
           done
 
-      - name: Run engines with a safe time limit
+      - name: Run engines in parallel batches
         shell: bash
         run: |
-          set -u
-          shopt -s nullglob
-          programs=(bin/*)
-          for program in "${programs[@]}"; do
+          set -euo pipefail
+          run_one() {
+            program="$1"
             name="$(basename "$program")"
             echo "::group::Run $name"
             code=0
             timeout --signal=TERM --kill-after=2s 8s "./$program" 25 || code=$?
             if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
-              echo "TIME LIMIT: $name reached its 8-second batch limit; checkpoint should preserve progress."
+              echo "TIME LIMIT: $name reached its 8-second batch limit."
             elif [ "$code" -ne 0 ]; then
               echo "ERROR: $name exited with code $code"
               echo "::endgroup::"
-              exit "$code"
+              return "$code"
             fi
             echo "::endgroup::"
-          done
+          }
+          export -f run_one
+          printf '%s\0' bin/* | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
 
-      - name: Save checkpoints and dashboard status
+      - name: Validate dashboard output
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          engines = sorted(Path("engines").glob("*.cpp"))
+          if len(engines) != 50:
+              raise SystemExit(f"Expected 50 engines, found {len(engines)}")
+
+          failures = []
+          for source in engines:
+              family = source.stem
+              status_path = Path("status") / f"{family}.json"
+              checkpoint_path = Path("checkpoints") / f"{family}.dat"
+              if not status_path.exists():
+                  failures.append(f"{family}: missing status JSON")
+                  continue
+              if not checkpoint_path.exists():
+                  failures.append(f"{family}: missing checkpoint")
+              try:
+                  data = json.loads(status_path.read_text())
+                  if data.get("family") != family:
+                      failures.append(f"{family}: wrong family field")
+                  if "value" not in data or "index" not in data:
+                      failures.append(f"{family}: missing value/index")
+              except Exception as exc:
+                  failures.append(f"{family}: invalid JSON ({exc})")
+
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+
+          print(f"PASS: all {len(engines)} engines produced valid status JSON and checkpoints.")
+          PY
+
+      - name: Save progress
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
