@@ -3,7 +3,7 @@ name: Math Discovery Hub
 on:
   workflow_dispatch:
   schedule:
-    - cron: "* * * * *"
+    - cron: "*/5 * * * *"
   push:
     paths:
       - "engines/**"
