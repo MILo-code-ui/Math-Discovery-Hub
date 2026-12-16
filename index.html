@@ -423,7 +423,17 @@ function displayValue(record) {
   const value = String(record.value ?? "");
   const exact = value || "No value reported";
 
-  if (family === "bell" && /^\d+$/.test(value)) {
+  // Keep readable sequence notation where the family has a known exact formula.
+  // For every other very large integer, show an exact factorial/power expression
+  // with its signed offset instead of dumping the full integer.
+  const knownFormulaFamilies = new Set([
+    "factorial", "factorial_pm1", "powers", "powers3", "mersenne", "fermat",
+    "cullen", "woodall", "primorial_pm1", "fibonacci", "fibonacci_prime",
+    "lucas", "lucas_prime", "pell", "catalan", "squares", "cubes",
+    "triangular", "pentagonal", "polygonal", "repunit", "partitions", "binomial"
+  ]);
+
+  if (/^\d+$/.test(value) && value.length > 24 && !knownFormulaFamilies.has(family)) {
     try {
       return exactAnchorFormula(value);
     } catch {
