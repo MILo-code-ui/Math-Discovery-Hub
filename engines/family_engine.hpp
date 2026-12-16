@@ -95,13 +95,22 @@ inline bool smooth5(uint64_t n) {
     for (uint64_t p : {2ULL,3ULL,5ULL}) while (n % p == 0) n /= p;
     return n == 1;
 }
+inline cpp_int parse_decimal(const std::string& s) {
+    cpp_int value = 0;
+    for (char ch : s) {
+        if (ch < '0' || ch > '9') return 0;
+        value *= 10;
+        value += ch - '0';
+    }
+    return value;
+}
 inline bool kaprekar(uint64_t n) {
     if (n == 1) return true;
     cpp_int sq = cpp_int(n) * n;
     std::string s = sq.convert_to<std::string>();
     for (std::size_t i = 1; i < s.size(); ++i) {
-        cpp_int a(s.substr(0, i));
-        cpp_int b(s.substr(i));
+        cpp_int a = parse_decimal(s.substr(0, i));
+        cpp_int b = parse_decimal(s.substr(i));
         if (b != 0 && a + b == n) return true;
     }
     return false;
