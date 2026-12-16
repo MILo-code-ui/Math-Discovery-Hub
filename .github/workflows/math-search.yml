@@ -2,20 +2,15 @@
 name: Math Discovery Hub
 
 on:
-  # Automatically start after code is pushed to main.
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "status/**"
-      - "checkpoints/**"
+  workflow_dispatch:
 
-  # Automatically run every 15 minutes.
   schedule:
     - cron: "* * * * *"
 
-  # Allow manual starts.
-  workflow_dispatch:
+  push:
+    paths:
+      - "engines/**"
+      - ".github/workflows/math-search.yml"
 
 permissions:
   contents: write
@@ -30,90 +25,62 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: Download repository
+      - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
-      - name: Install compiler and dependencies
+      - name: Install compiler and Boost
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ libboost-dev
 
-      - name: Create folders
+      - name: Create output folders
         run: |
-          mkdir -p bin status checkpoints
+          mkdir -p status checkpoints bin
 
-      - name: Compile all engines
-        shell: bash
+      - name: Check engine files
         run: |
-          set -euo pipefail
-
-          count=0
-
-          for source in engines/*.cpp; do
-            if [ ! -f "$source" ]; then
-              echo "No C++ engine files found."
-              exit 1
-            fi
-
-            name="$(basename "$source" .cpp)"
-
-            echo "Compiling $name"
-
-            g++ -std=c++17 -O2 \
-              "$source" \
-              -o "bin/$name"
-
-            count=$((count + 1))
-          done
-
-          echo "Compiled $count engines."
-
+          count=$(find engines -maxdepth 1 -name '*.cpp' | wc -l)
+          echo "Found $count C++ engines."
           if [ "$count" -ne 50 ]; then
-            echo "Expected 50 engines, found $count."
+            echo "ERROR: Expected exactly 50 engines."
             exit 1
           fi
 
-      - name: Run all engines
-        shell: bash
+      - name: Compile all engines
         run: |
-          set -uo pipefail
+          set -e
+          for source in engines/*.cpp; do
+            name="$(basename "$source" .cpp)"
+            echo "Compiling $name"
+            g++ -std=c++17 -O1 "$source" -o "bin/$name"
+          done
 
+      - name: Run all engines
+        run: |
+          set -u
           for program in bin/*; do
             name="$(basename "$program")"
-
-            echo "================================"
             echo "Running $name"
-            echo "================================"
 
-            set +e
-            timeout 8s "./$program" 25
-            result=$?
-            set -e
+            code=0
+            timeout 8s "./$program" 25 || code=$?
 
-            if [ "$result" -eq 124 ]; then
-              echo "$name reached its 8-second limit."
-            elif [ "$result" -ne 0 ]; then
-              echo "$name failed with exit code $result."
-              exit "$result"
-            else
-              echo "$name completed successfully."
+            if [ "$code" -ne 0 ] && [ "$code" -ne 124 ]; then
+              echo "ERROR: $name failed with exit code $code"
+              exit "$code"
             fi
           done
 
-      - name: Save results and checkpoints
-        if: always()
+      - name: Save progress
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add status/ checkpoints/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update mathematical search progress"
-            git push origin HEAD:main
+            git commit -m "Update mathematical discovery progress"
+            git push
           else
             echo "No new progress to save."
           fi
