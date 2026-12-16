@@ -1,10 +1,10 @@
 {
   "family": "binomial",
   "name": "Central Binomial Coefficients",
-  "index": 100,
-  "value": "90548514656103281165404177077484163874504589675413336841320",
-  "digits": 59,
+  "index": 125,
+  "value": "91208366928185711600087718663295946582847985411225264672245111235434562752",
+  "digits": 74,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797429883
+  "updated_at_utc": 1797429943
 }

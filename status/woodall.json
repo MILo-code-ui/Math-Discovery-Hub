@@ -1,10 +1,10 @@
 {
   "family": "woodall",
   "name": "Woodall Numbers",
-  "index": 100,
-  "value": "126765060022822940149670320537599",
-  "digits": 33,
+  "index": 125,
+  "value": "5316911983139663491615228241121378303999",
+  "digits": 40,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797429884
+  "updated_at_utc": 1797429943
 }
