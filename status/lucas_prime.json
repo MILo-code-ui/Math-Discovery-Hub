@@ -1,10 +1,10 @@
 {
   "family": "lucas_prime",
   "name": "Lucas Primes",
-  "index": 50,
-  "value": "6643838879",
-  "digits": 10,
-  "matches_found_this_run": 4,
+  "index": 75,
+  "value": "688846502588399",
+  "digits": 15,
+  "matches_found_this_run": 3,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797426302
+  "updated_at_utc": 1797428159
 }

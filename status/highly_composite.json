@@ -1,10 +1,10 @@
 {
   "family": "highly_composite",
   "name": "Highly Composite Numbers",
-  "index": 50,
-  "value": "48",
+  "index": 75,
+  "value": "60",
   "digits": 2,
-  "matches_found_this_run": 2,
+  "matches_found_this_run": 1,
   "note": "Record-holders for the number of positive divisors.",
-  "updated_at_utc": 1797426302
+  "updated_at_utc": 1797428159
 }
