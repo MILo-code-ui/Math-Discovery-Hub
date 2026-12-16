@@ -373,12 +373,12 @@ function exactAnchorFormula(value) {
   // Use the nearest lower power of ten as an exact, compact anchor.
   // This is string-based, so even millions-of-digits values do not require
   // constructing enormous BigInts or searching millions of factorials/powers.
-  if (!/^\\d+$/.test(value) || value.length < 2) return value;
+  if (!/^\d+$/.test(value) || value.length < 2) return value;
 
   const firstDigit = Number(value[0]);
   const offsetFirstDigit = String(firstDigit - 1);
   const offsetTail = value.slice(1);
-  const offset = (offsetFirstDigit + offsetTail).replace(/^0+(?=\\d)/, "");
+  const offset = (offsetFirstDigit + offsetTail).replace(/^0+(?=\d)/, "");
 
   return "10^" + (value.length - 1) + " + " + offset;
 }
@@ -389,7 +389,7 @@ function displayValue(record) {
 
   // Large integer values must be displayed as exact numeric expressions,
   // never as family/index placeholders such as P_123 or F_123.
-  if (/^\\d+$/.test(value) && value.length > 24) {
+  if (/^\d+$/.test(value) && value.length > 24) {
     try {
       return exactAnchorFormula(value);
     } catch {
