@@ -1,12 +1,9 @@
-
 name: Math Discovery Hub
 
 on:
   workflow_dispatch:
-
   schedule:
     - cron: "* * * * *"
-
   push:
     paths:
       - "engines/**"
@@ -23,7 +20,6 @@ jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,54 +29,56 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++ libboost-dev
 
-      - name: Create output folders
-        run: |
-          mkdir -p status checkpoints bin
+      - name: Prepare folders
+        run: mkdir -p bin status checkpoints
 
-      - name: Check engine files
+      - name: Compile every engine
+        shell: bash
         run: |
-          count=$(find engines -maxdepth 1 -name '*.cpp' | wc -l)
-          echo "Found $count C++ engines."
-          if [ "$count" -ne 50 ]; then
-            echo "ERROR: Expected exactly 50 engines."
+          set -euo pipefail
+          shopt -s nullglob
+          sources=(engines/*.cpp)
+          if [ ${#sources[@]} -eq 0 ]; then
+            echo "ERROR: No C++ engine files found in engines/."
             exit 1
           fi
-
-      - name: Compile all engines
-        run: |
-          set -e
-          for source in engines/*.cpp; do
+          printf 'Found %s engine(s).\n' "${#sources[@]}"
+          for source in "${sources[@]}"; do
             name="$(basename "$source" .cpp)"
-            echo "Compiling $name"
-            g++ -std=c++17 -O1 "$source" -o "bin/$name"
+            echo "::group::Compile $name"
+            g++ -std=c++17 -O1 -Wall -Wextra "$source" -o "bin/$name"
+            echo "::endgroup::"
           done
 
-      - name: Run all engines
+      - name: Run engines with a safe time limit
+        shell: bash
         run: |
           set -u
-          for program in bin/*; do
+          shopt -s nullglob
+          programs=(bin/*)
+          for program in "${programs[@]}"; do
             name="$(basename "$program")"
-            echo "Running $name"
-
+            echo "::group::Run $name"
             code=0
-            timeout 8s "./$program" 25 || code=$?
-
-            if [ "$code" -ne 0 ] && [ "$code" -ne 124 ]; then
-              echo "ERROR: $name failed with exit code $code"
+            timeout --signal=TERM --kill-after=2s 8s "./$program" 25 || code=$?
+            if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
+              echo "TIME LIMIT: $name reached its 8-second batch limit; checkpoint should preserve progress."
+            elif [ "$code" -ne 0 ]; then
+              echo "ERROR: $name exited with code $code"
+              echo "::endgroup::"
               exit "$code"
             fi
+            echo "::endgroup::"
           done
 
-      - name: Save progress
+      - name: Save checkpoints and dashboard status
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add status/ checkpoints/
-
           if ! git diff --cached --quiet; then
             git commit -m "Update mathematical discovery progress"
             git push
           else
-            echo "No new progress to save."
+            echo "No progress files changed."
           fi
