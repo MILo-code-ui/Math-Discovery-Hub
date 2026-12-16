@@ -48,6 +48,9 @@ jobs:
             g++ -std=c++17 -O1 -Wall -Wextra "$source" -o "bin/$name"
           done
 
+      - name: Mark run start
+        run: date +%s > .run_started_at
+
       - name: Run engines in parallel batches
         shell: bash
         run: |
@@ -81,6 +84,7 @@ jobs:
           if len(engines) != 50:
               raise SystemExit(f"Expected 50 engines, found {len(engines)}")
 
+          started_at = int(Path(".run_started_at").read_text())
           failures = []
           for source in engines:
               family = source.stem
@@ -97,6 +101,8 @@ jobs:
                       failures.append(f"{family}: wrong family field")
                   if "value" not in data or "index" not in data:
                       failures.append(f"{family}: missing value/index")
+                  if int(data.get("updated_at_utc", 0)) < started_at:
+                      failures.append(f"{family}: status was not refreshed in this run")
               except Exception as exc:
                   failures.append(f"{family}: invalid JSON ({exc})")
 
