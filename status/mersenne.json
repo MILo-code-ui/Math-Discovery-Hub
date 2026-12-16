@@ -1,10 +1,10 @@
 {
   "family": "mersenne",
   "name": "Mersenne Numbers",
-  "index": 75,
-  "value": "9444732965739290427391",
-  "digits": 22,
-  "matches_found_this_run": 6,
+  "index": 100,
+  "value": "158456325028528675187087900671",
+  "digits": 30,
+  "matches_found_this_run": 4,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797428303
+  "updated_at_utc": 1797429884
 }

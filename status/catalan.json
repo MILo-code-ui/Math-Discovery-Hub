@@ -1,10 +1,10 @@
 {
   "family": "catalan",
   "name": "Catalan Numbers",
-  "index": 75,
-  "value": "1221395654430378811828760722007962130791020",
-  "digits": 43,
+  "index": 100,
+  "value": "896519947090131496687170070074100632420837521538745909320",
+  "digits": 57,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797428303
+  "updated_at_utc": 1797429884
 }

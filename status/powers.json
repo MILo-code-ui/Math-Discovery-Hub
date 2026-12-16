@@ -1,9 +1,9 @@
 {
   "family": "powers",
   "name": "Powers of 2",
-  "index": 99,
-  "value": "633825300114114700748351602688",
-  "digits": 30,
+  "index": 124,
+  "value": "21267647932558653966460912964485513216",
+  "digits": 38,
   "matches_found_this_run": 25,
-  "updated_at_utc": 1797428303
+  "updated_at_utc": 1797429884
 }

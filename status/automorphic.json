@@ -1,10 +1,10 @@
 {
   "family": "automorphic",
   "name": "Automorphic Numbers",
-  "index": 100,
-  "value": "100",
+  "index": 125,
+  "value": "125",
   "digits": 3,
-  "matches_found_this_run": 1,
-  "matches": ["76"],
-  "updated_at_utc": 1797428303
+  "matches_found_this_run": 0,
+  "matches": [],
+  "updated_at_utc": 1797429884
 }

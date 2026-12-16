@@ -1,10 +1,10 @@
 {
   "family": "fibonacci_prime",
   "name": "Fibonacci Primes",
-  "index": 75,
-  "value": "2971215073",
-  "digits": 10,
-  "matches_found_this_run": 0,
+  "index": 92,
+  "value": "99194853094755497",
+  "digits": 17,
+  "matches_found_this_run": 1,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797428303
+  "updated_at_utc": 1797429884
 }
