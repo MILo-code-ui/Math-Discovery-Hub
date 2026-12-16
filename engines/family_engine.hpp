@@ -165,13 +165,13 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
         else if (id == "lucas_prime") { v=lucas(static_cast<unsigned>(std::min<uint64_t>(n,100000))); accept=fits_u64(v,u)&&prime64(u); }
         else if (id == "pal_prime") { accept=palindrome(n)&&prime64(n); v=n; }
         else if (id == "gaussian_prime") { accept=(n==2)||(prime64(n)&&n%4==3); v=n; note="Rational primes that remain prime in the Gaussian integers (2 or p ≡ 3 mod 4)."; }
-        else if (id == "perfect") { accept=false; for(unsigned p=2;p<=31;++p) if(prime64(p)){ uint64_t m=(uint64_t(1)<<p)-1; if(prime64(m)){ v=(cpp_int(1)<<(p-1))*m; accept=true; break; } } if(!accept) v=n; note="Euclid–Euler perfect numbers from tested Mersenne-prime exponents up to 31."; }
+        else if (id == "perfect") { accept=false; if(n>=2 && n<=31 && prime64(n)){ uint64_t m=(uint64_t(1)<<n)-1; if(prime64(m)){ v=(cpp_int(1)<<(n-1))*m; accept=true; } } if(!accept) v=n; note="Euclid–Euler perfect numbers from prime exponents up to 31; larger exponents need a stronger primality engine."; }
         else if (id == "deficient") { uint64_t s=divisor_sum(n); accept=s<n; v=n; }
         else if (id == "squarefree") { accept=squarefree(n); v=n; }
         else if (id == "powerful") { accept=powerful(n); v=n; }
         else if (id == "smooth") { accept=smooth5(n); v=n; }
         else if (id == "highly_composite") { uint64_t score=divisor_count(n); accept=score>bestScore; if(accept) bestScore=score; v=n; note="Record-holders for the number of positive divisors."; }
-        else if (id == "highly_abundant" || id == "colossally_abundant") { uint64_t score=divisor_sum(n); accept=score>bestScore; if(accept) bestScore=score; v=n; note=(id=="highly_abundant"?"Record-holders for proper-divisor sum.":"Record-holders for proper-divisor sum; candidate screen, not a proof of colossally-abundant status."); }
+        else if (id == "highly_abundant" || id == "colossally_abundant") { uint64_t score=divisor_sum(n)+n; accept=score>bestScore; if(accept) bestScore=score; v=n; note=(id=="highly_abundant"?"Record-holders for proper-divisor sum.":"Record-holders for proper-divisor sum; candidate screen, not a proof of colossally-abundant status."); }
         else if (id == "harshad") { unsigned s=digit_sum(n); accept=s && n%s==0; v=n; }
         else if (id == "palindrome") { accept=palindrome(n); v=n; }
         else if (id == "kaprekar") { accept=kaprekar(n); v=n; }
