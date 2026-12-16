@@ -1,10 +1,10 @@
 {
   "family": "safe_prime",
   "name": "Safe Primes",
-  "index": 300,
+  "index": 325,
   "value": "587",
   "digits": 3,
-  "matches_found_this_run": 2,
+  "matches_found_this_run": 0,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797457429
+  "updated_at_utc": 1797457489
 }
