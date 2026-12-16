@@ -568,6 +568,7 @@ function render() {
           ${x.missing ? "WAITING FOR FIRST RESULT" : "RESULT SAVED"}
         </span>
 
+        <div class="muted">Exact expression / saved value</div>
         <div class="value">
           ${x.missing
             ? "No result file available yet."
@@ -579,11 +580,11 @@ function render() {
         </div>
 
         <div class="meta">
-          <span>
+          <strong>
             ${x.digits
               ? Number(x.digits).toLocaleString() + " digits"
-              : "—"}
-          </span>
+              : "Digit count unavailable"}
+          </strong>
 
           <span>
             Step ${Number(x.index || 0).toLocaleString()}
