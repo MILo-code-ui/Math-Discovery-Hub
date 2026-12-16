@@ -1,10 +1,10 @@
 {
   "family": "continued_fraction",
   "name": "Continued Fractions",
-  "index": 25,
-  "value": "3166815962/1311738121",
-  "digits": 21,
+  "index": 50,
+  "value": "11749380235262596085/4866752642924153522",
+  "digits": 40,
   "matches_found_this_run": 25,
   "note": "Numerators of convergents to sqrt(2); status value is numerator/denominator.",
-  "updated_at_utc": 1797424654
+  "updated_at_utc": 1797426144
 }
