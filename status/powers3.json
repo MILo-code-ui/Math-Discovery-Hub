@@ -1,10 +1,10 @@
 {
   "family": "powers3",
   "name": "Powers of 3",
-  "index": 150,
-  "value": "369988485035126972924700782451696644186473100389722973815184405301748249",
-  "digits": 72,
+  "index": 175,
+  "value": "313487028995334947898311636710352105968826343219733319851858295246737190712070115307",
+  "digits": 84,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797430003
+  "updated_at_utc": 1797430063
 }
