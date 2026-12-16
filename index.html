@@ -351,59 +351,126 @@ function escapeHTML(value) {
 }
 
 // Prefer exact mathematical notation over printing enormous integers.
+const bellFormulaCache = new Map();
+
+function bigIntPower(base, exponent) {
+  let result = 1n;
+  let factor = base;
+  let e = exponent;
+  while (e > 0) {
+    if (e % 2 === 1) result *= factor;
+    e = Math.floor(e / 2);
+    if (e > 0) factor *= factor;
+  }
+  return result;
+}
+
+function commaInteger(value) {
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function exactAnchorFormula(value) {
+  if (bellFormulaCache.has(value)) return bellFormulaCache.get(value);
+  const target = BigInt(value);
+  const digits = value.length;
+  let best = null;
+
+  function consider(anchor, label) {
+    const offset = target - anchor;
+    const distance = offset < 0n ? -offset : offset;
+    if (best === null || distance < best.distance) {
+      best = { label, offset, distance };
+    }
+  }
+
+  // Compare every factorial up to and just beyond the target.
+  let factorial = 1n;
+  for (let k = 2; ; k++) {
+    factorial *= BigInt(k);
+    consider(factorial, String(k) + "!");
+    if (factorial > target) break;
+  }
+
+  // Find the nearest exact integer power a^b for each possible exponent.
+  let minimumPower = 1n;
+  for (let exponent = 1; ; exponent++) {
+    minimumPower *= 2n;
+    if (minimumPower > target) break;
+    if (exponent < 2) continue;
+
+    let low = 2n;
+    let high = 10n ** BigInt(Math.ceil(digits / exponent) + 1);
+    while (low <= high) {
+      const middle = (low + high) / 2n;
+      if (bigIntPower(middle, exponent) <= target) low = middle + 1n;
+      else high = middle - 1n;
+    }
+
+    if (high >= 2n) consider(bigIntPower(high, exponent), high.toString() + "^" + exponent);
+    if (low >= 2n) consider(bigIntPower(low, exponent), low.toString() + "^" + exponent);
+  }
+
+  let result = best.label;
+  if (best.offset > 0n) result += " + " + commaInteger(best.offset);
+  else if (best.offset < 0n) result += " − " + commaInteger(-best.offset);
+  bellFormulaCache.set(value, result);
+  return result;
+}
+
 function displayValue(record) {
   const n = Number(record.index);
   const family = record.family;
   const value = String(record.value ?? "");
   const exact = value || "No value reported";
 
+  if (family === "bell" && /^\d+$/.test(value)) {
+    try {
+      return exactAnchorFormula(value);
+    } catch {
+      return exact;
+    }
+  }
+
   if (!Number.isSafeInteger(n) || n < 0) return exact;
 
   // These formulas match the sequence definitions used by the engines.
   const formulas = {
-    factorial: `${n}!`,
-    factorial_pm1: `${n}! + 1`,
-    powers: `2^${n}`,
-    powers3: `3^${n}`,
-    mersenne: `2^${n} - 1`,
-    fermat: `2^(2^${n}) + 1`,
-    cullen: `${n} × 2^${n} + 1`,
-    woodall: `${n} × 2^${n} - 1`,
-    primorial_pm1: `${n}# + 1`,
-    bell: `B_${n}`,
-    fibonacci: `F_${n}`,
-    fibonacci_prime: `F_${n}`,
-    lucas: `L_${n}`,
-    lucas_prime: `L_${n}`,
-    pell: `P_${n}`,
-    catalan: `C_${n}`,
-    squares: `${n}^2`,
-    cubes: `${n}^3`,
-    triangular: `${n}(${n} + 1) / 2`,
-    pentagonal: `${n}(3 × ${n} - 1) / 2`,
-    polygonal: `${n}(2${n} - 1)`,
-    repunit: `R_${n}`,
-    partitions: `p(${n})`,
-    binomial: `C(2 × ${n}, ${n})`
+    factorial: n + "!",
+    factorial_pm1: n + "! + 1",
+    powers: "2^" + n,
+    powers3: "3^" + n,
+    mersenne: "2^" + n + " - 1",
+    fermat: "2^(2^" + n + ") + 1",
+    cullen: n + " × 2^" + n + " + 1",
+    woodall: n + " × 2^" + n + " - 1",
+    primorial_pm1: n + "# + 1",
+    fibonacci: "F_" + n,
+    fibonacci_prime: "F_" + n,
+    lucas: "L_" + n,
+    lucas_prime: "L_" + n,
+    pell: "P_" + n,
+    catalan: "C_" + n,
+    squares: n + "^2",
+    cubes: n + "^3",
+    triangular: n + "(" + n + " + 1) / 2",
+    pentagonal: n + "(3 × " + n + " - 1) / 2",
+    polygonal: n + "(2" + n + " - 1)",
+    repunit: "R_" + n,
+    partitions: "p(" + n + ")",
+    binomial: "C(2 × " + n + ", " + n + ")"
   };
 
-  // Keep small values readable; always compact the factorial and Bell families.
   if (formulas[family] && (value.length > 24 ||
-      family === "factorial" || family === "factorial_pm1" ||
-      family === "bell")) {
+      family === "factorial" || family === "factorial_pm1")) {
     return formulas[family];
   }
 
-  // For other huge values, use a readable approximation rather than
-  // pretending an unrelated number is a factorial or a power.
-  if (value.length > 30 && /^\\d+$/.test(value)) {
+  if (value.length > 30 && /^\d+$/.test(value)) {
     const mantissa = value[0] + (value.length > 1 ? "." + value.slice(1, 6) : "");
-    return `≈ ${mantissa} × 10^${value.length - 1}`;
+    return "≈ " + mantissa + " × 10^" + (value.length - 1);
   }
-
   return exact;
 }
-
 async function loadFamily(family) {
   if (!owner || !repo) {
     return {
