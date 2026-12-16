@@ -418,22 +418,12 @@ function exactAnchorFormula(value) {
 }
 
 function displayValue(record) {
-  const n = Number(record.index);
-  const family = record.family;
   const value = String(record.value ?? "");
   const exact = value || "No value reported";
 
-  // Keep readable sequence notation where the family has a known exact formula.
-  // For every other very large integer, show an exact factorial/power expression
-  // with its signed offset instead of dumping the full integer.
-  const knownFormulaFamilies = new Set([
-    "factorial", "factorial_pm1", "powers", "powers3", "mersenne", "fermat",
-    "cullen", "woodall", "primorial_pm1", "fibonacci", "fibonacci_prime",
-    "lucas", "lucas_prime", "pell", "catalan", "squares", "cubes",
-    "triangular", "pentagonal", "polygonal", "repunit", "partitions", "binomial"
-  ]);
-
-  if (/^\d+$/.test(value) && value.length > 24 && !knownFormulaFamilies.has(family)) {
+  // Large integer values must be displayed as exact numeric expressions,
+  // never as family/index placeholders such as P_123 or F_123.
+  if (/^\\d+$/.test(value) && value.length > 24) {
     try {
       return exactAnchorFormula(value);
     } catch {
@@ -441,46 +431,10 @@ function displayValue(record) {
     }
   }
 
-  if (!Number.isSafeInteger(n) || n < 0) return exact;
-
-  // These formulas match the sequence definitions used by the engines.
-  const formulas = {
-    factorial: n + "!",
-    factorial_pm1: n + "! + 1",
-    powers: "2^" + n,
-    powers3: "3^" + n,
-    mersenne: "2^" + n + " - 1",
-    fermat: "2^(2^" + n + ") + 1",
-    cullen: n + " × 2^" + n + " + 1",
-    woodall: n + " × 2^" + n + " - 1",
-    primorial_pm1: n + "# + 1",
-    fibonacci: "F_" + n,
-    fibonacci_prime: "F_" + n,
-    lucas: "L_" + n,
-    lucas_prime: "L_" + n,
-    pell: "P_" + n,
-    catalan: "C_" + n,
-    squares: n + "^2",
-    cubes: n + "^3",
-    triangular: n + "(" + n + " + 1) / 2",
-    pentagonal: n + "(3 × " + n + " - 1) / 2",
-    polygonal: n + "(2" + n + " - 1)",
-    repunit: "R_" + n,
-    partitions: "p(" + n + ")",
-    binomial: "C(2 × " + n + ", " + n + ")"
-  };
-
-  if (formulas[family] && (value.length > 24 ||
-      family === "factorial" || family === "factorial_pm1")) {
-    return formulas[family];
-  }
-
-  if (value.length > 30 && /^\d+$/.test(value)) {
-    const mantissa = value[0] + (value.length > 1 ? "." + value.slice(1, 6) : "");
-    return "≈ " + mantissa + " × 10^" + (value.length - 1);
-  }
+  // Keep short values readable as their exact saved integer.
   return exact;
 }
+
 async function loadFamily(family) {
   if (!owner || !repo) {
     return {
