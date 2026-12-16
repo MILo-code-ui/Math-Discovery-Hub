@@ -121,7 +121,7 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
 
     const std::string checkpoint = "checkpoints/" + id + ".dat";
     const std::string status = "status/" + id + ".json";
-    uint64_t n = 0, bestScore = 0;
+    uint64_t n = 0, bestScore = 0, bestDenominator = 1;
     std::string latest = "0";
     {
         std::ifstream in(checkpoint);
@@ -130,6 +130,8 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
                 std::cerr << "Checkpoint is corrupted for " << id << ".\n";
                 return 1;
             }
+            // Older checkpoints have only three fields.
+            if (!(in >> bestDenominator)) bestDenominator = 1;
         }
     }
 
@@ -142,7 +144,7 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
         bool accept = true;
         uint64_t u = n;
 
-        if (id == "powers3") { v = 1; for (uint64_t i=0;i<n && i<100000;++i) v*=3; }
+        if (id == "powers3") { if(n>100000){--n;break;} v = 1; for (uint64_t i=0;i<n;++i) v*=3; }
         else if (id == "squares") v = cpp_int(n) * n;
         else if (id == "cubes") v = cpp_int(n) * n * n;
         else if (id == "triangular") v = cpp_int(n) * (n + 1) / 2;
@@ -161,8 +163,8 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
         else if (id == "cullen") { if(n>1000000){--n;break;} v=cpp_int(n)*(cpp_int(1)<<static_cast<unsigned>(n))+1; }
         else if (id == "woodall") { if(n>1000000){--n;break;} v=cpp_int(n)*(cpp_int(1)<<static_cast<unsigned>(n))-1; }
         else if (id == "repunit") { if(n>10000){--n;break;} v=1; for(uint64_t k=1;k<n;++k) v=v*10+1; }
-        else if (id == "fibonacci_prime") { v=fib(static_cast<unsigned>(std::min<uint64_t>(n,100000))); accept=fits_u64(v,u)&&prime64(u); }
-        else if (id == "lucas_prime") { v=lucas(static_cast<unsigned>(std::min<uint64_t>(n,100000))); accept=fits_u64(v,u)&&prime64(u); }
+        else if (id == "fibonacci_prime") { if(n>92){--n;break;} v=fib(static_cast<unsigned>(n)); accept=fits_u64(v,u)&&prime64(u); }
+        else if (id == "lucas_prime") { if(n>90){--n;break;} v=lucas(static_cast<unsigned>(n)); accept=fits_u64(v,u)&&prime64(u); }
         else if (id == "pal_prime") { accept=palindrome(n)&&prime64(n); v=n; }
         else if (id == "gaussian_prime") { accept=(n==2)||(prime64(n)&&n%4==3); v=n; note="Rational primes that remain prime in the Gaussian integers (2 or p ≡ 3 mod 4)."; }
         else if (id == "perfect") { accept=false; if(n>=2 && n<=31 && prime64(n)){ uint64_t m=(uint64_t(1)<<n)-1; if(prime64(m)){ v=(cpp_int(1)<<(n-1))*m; accept=true; } } if(!accept) v=n; note="Euclid–Euler perfect numbers from prime exponents up to 31; larger exponents need a stronger primality engine."; }
@@ -171,7 +173,8 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
         else if (id == "powerful") { accept=powerful(n); v=n; }
         else if (id == "smooth") { accept=smooth5(n); v=n; }
         else if (id == "highly_composite") { uint64_t score=divisor_count(n); accept=score>bestScore; if(accept) bestScore=score; v=n; note="Record-holders for the number of positive divisors."; }
-        else if (id == "highly_abundant" || id == "colossally_abundant") { uint64_t proper=divisor_sum(n); uint64_t score=(proper>UINT64_MAX-n)?UINT64_MAX:proper+n; accept=score>bestScore; if(accept) bestScore=score; v=n; note=(id=="highly_abundant"?"Record-holders for the sum of all positive divisors.":"Record-holders for divisor-sum ratio; candidate screen, not a proof of colossally-abundant status."); }
+        else if (id == "highly_abundant") { uint64_t proper=divisor_sum(n); uint64_t score=(proper>UINT64_MAX-n)?UINT64_MAX:proper+n; accept=score>bestScore; if(accept) bestScore=score; v=n; note="Record-holders for the sum of all positive divisors (highly abundant numbers)."; }
+        else if (id == "colossally_abundant") { uint64_t proper=divisor_sum(n); uint64_t sigma=(proper>UINT64_MAX-n)?UINT64_MAX:proper+n; accept=cpp_int(sigma)*bestDenominator > cpp_int(bestScore)*n; if(accept){bestScore=sigma;bestDenominator=n;} v=n; note="Record-holders for sigma(n)/n (superabundant numbers); this is not the stricter colossally-abundant property."; }
         else if (id == "harshad") { unsigned s=digit_sum(n); accept=s && n%s==0; v=n; }
         else if (id == "palindrome") { accept=palindrome(n); v=n; }
         else if (id == "kaprekar") { accept=kaprekar(n); v=n; }
@@ -193,7 +196,7 @@ inline int run(const std::string& id, const std::string& name, int argc, char** 
     {
         std::ofstream out(checkpoint + ".tmp");
         if (!out) { std::cerr << "Cannot write checkpoint.\n"; return 1; }
-        out << n << " " << bestScore << " " << latest << "\n";
+        out << n << " " << bestScore << " " << latest << " " << bestDenominator << "\n";
         out.close();
         if (!out || std::rename((checkpoint+".tmp").c_str(), checkpoint.c_str()) != 0) {
             std::cerr << "Cannot replace checkpoint.\n"; return 1;
