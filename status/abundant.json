@@ -1,0 +1,10 @@
+{
+  "family": "abundant",
+  "name": "Abundant Numbers",
+  "index": 25,
+  "value": "25",
+  "digits": 2,
+  "match_at_last_step": false,
+  "matches": ["12", "18", "20", "24"],
+  "updated_at_utc": 1797424078
+}

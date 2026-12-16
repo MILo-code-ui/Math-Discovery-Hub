@@ -1,0 +1,10 @@
+{
+  "family": "automorphic",
+  "name": "Automorphic Numbers",
+  "index": 25,
+  "value": "25",
+  "digits": 2,
+  "matches_found_this_run": 4,
+  "matches": ["1", "5", "6", "25"],
+  "updated_at_utc": 1797424078
+}
