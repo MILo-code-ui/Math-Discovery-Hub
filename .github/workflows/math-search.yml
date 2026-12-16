@@ -1,0 +1,66 @@
+
+name: Math Discovery Hub
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: math-discovery-hub
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install compiler and Boost headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ libboost-dev
+
+      - name: Create output folders
+        run: mkdir -p status checkpoints bin
+
+      - name: Compile all 50 independent engines
+        run: |
+          set -e
+          for source in engines/*.cpp; do
+            name="$(basename "$source" .cpp)"
+            echo "Compiling $name"
+            g++ -std=c++17 -O1 "$source" -o "bin/$name"
+          done
+
+      - name: Run each engine with a bounded work budget
+        run: |
+          set -e
+          for program in bin/*; do
+            name="$(basename "$program")"
+            echo "Running $name"
+            timeout 8s "./$program" 25 || code=$?
+            if [ "${code:-0}" -ne 0 ] && [ "$code" -ne 124 ]; then
+              echo "$name failed with exit code $code"
+              exit "$code"
+            fi
+            unset code
+          done
+
+      - name: Commit checkpoints and dashboard status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/ checkpoints/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update mathematical family search results"
+            git push
+          else
+            echo "No status or checkpoint changes to commit."
+          fi
