@@ -1,10 +1,10 @@
 {
   "family": "pell",
   "name": "Pell Numbers",
-  "index": 200,
-  "value": "12693812353994620481037986488739368440399451028645237163046012909971924256728",
-  "digits": 77,
+  "index": 225,
+  "value": "47096020031414936578578028022673283245355479818806863141197294123614824921773264574625",
+  "digits": 86,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797430123
+  "updated_at_utc": 1797457250
 }

@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 225,
-  "value": "225",
+  "index": 250,
+  "value": "250",
   "digits": 3,
   "match_at_last_step": false,
-  "matches": ["204", "208", "210", "216", "220", "222", "224"],
-  "updated_at_utc": 1797430123
+  "matches": ["228", "234", "240", "246"],
+  "updated_at_utc": 1797457249
 }

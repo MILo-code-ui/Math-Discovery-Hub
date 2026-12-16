@@ -1,10 +1,10 @@
 {
   "family": "primorial_pm1",
   "name": "Primorial Plus One",
-  "index": 200,
-  "value": "7799922041683461553249199106329813876687996789903550945093032474868511536164700811",
-  "digits": 82,
+  "index": 225,
+  "value": "367009731827331916465034565550136732339800312955331782619462457039988073311157667212931",
+  "digits": 87,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797430123
+  "updated_at_utc": 1797457250
 }
