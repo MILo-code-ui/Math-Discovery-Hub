@@ -46,9 +46,9 @@ int main(int argc, char* argv[]) {
     // Fibonacci state:
     // a = F(index)
     // b = F(index + 1)
-    uint64_t index = 0;
+    uint64_t index = 1;
 
-    cpp_int a = 0;
+    cpp_int a = 1;
     cpp_int b = 1;
     cpp_int latest = 0;
 
@@ -73,13 +73,10 @@ int main(int argc, char* argv[]) {
     // Generate Fibonacci numbers.
     while (processed < steps) {
 
-        if (index >= 1) {
+        latest = a;
 
-            latest = a;
-
-            cout << "FIBONACCI NUMBER FOUND: "
-                 << a << "\n";
-        }
+        cout << "FIBONACCI NUMBER FOUND: "
+             << a << "\n";
 
         cpp_int next = a + b;
 
