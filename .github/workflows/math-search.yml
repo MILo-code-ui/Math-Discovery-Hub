@@ -2,9 +2,20 @@
 name: Math Discovery Hub
 
 on:
-  workflow_dispatch:
+  # Automatically start after code is pushed to main.
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "status/**"
+      - "checkpoints/**"
+
+  # Automatically run every 15 minutes.
   schedule:
     - cron: "*/15 * * * *"
+
+  # Allow manual starts.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,48 +30,90 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: Check out repository
+      - name: Download repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Install compiler and Boost headers
+      - name: Install compiler and dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ libboost-dev
 
-      - name: Create output folders
-        run: mkdir -p status checkpoints bin
-
-      - name: Compile all 50 independent engines
+      - name: Create folders
         run: |
-          set -e
+          mkdir -p bin status checkpoints
+
+      - name: Compile all engines
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          count=0
+
           for source in engines/*.cpp; do
+            if [ ! -f "$source" ]; then
+              echo "No C++ engine files found."
+              exit 1
+            fi
+
             name="$(basename "$source" .cpp)"
+
             echo "Compiling $name"
-            g++ -std=c++17 -O1 "$source" -o "bin/$name"
+
+            g++ -std=c++17 -O2 \
+              "$source" \
+              -o "bin/$name"
+
+            count=$((count + 1))
           done
 
-      - name: Run each engine with a bounded work budget
+          echo "Compiled $count engines."
+
+          if [ "$count" -ne 50 ]; then
+            echo "Expected 50 engines, found $count."
+            exit 1
+          fi
+
+      - name: Run all engines
+        shell: bash
         run: |
-          set -e
+          set -uo pipefail
+
           for program in bin/*; do
             name="$(basename "$program")"
+
+            echo "================================"
             echo "Running $name"
-            timeout 8s "./$program" 25 || code=$?
-            if [ "${code:-0}" -ne 0 ] && [ "$code" -ne 124 ]; then
-              echo "$name failed with exit code $code"
-              exit "$code"
+            echo "================================"
+
+            set +e
+            timeout 8s "./$program" 25
+            result=$?
+            set -e
+
+            if [ "$result" -eq 124 ]; then
+              echo "$name reached its 8-second limit."
+            elif [ "$result" -ne 0 ]; then
+              echo "$name failed with exit code $result."
+              exit "$result"
+            else
+              echo "$name completed successfully."
             fi
-            unset code
           done
 
-      - name: Commit checkpoints and dashboard status
+      - name: Save results and checkpoints
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add status/ checkpoints/
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update mathematical family search results"
-            git push
+            git commit -m "Update mathematical search progress"
+            git push origin HEAD:main
           else
-            echo "No status or checkpoint changes to commit."
+            echo "No new progress to save."
           fi
