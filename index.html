@@ -350,14 +350,58 @@ function escapeHTML(value) {
   }[c]));
 }
 
-// Use compact mathematical notation for very large factorial values.
+// Prefer exact mathematical notation over printing enormous integers.
 function displayValue(record) {
   const n = Number(record.index);
-  if (Number.isSafeInteger(n) && n >= 0) {
-    if (record.family === "factorial") return `${n}!`;
-    if (record.family === "factorial_pm1") return `${n}! + 1`;
+  const family = record.family;
+  const value = String(record.value ?? "");
+  const exact = value || "No value reported";
+
+  if (!Number.isSafeInteger(n) || n < 0) return exact;
+
+  // These formulas match the sequence definitions used by the engines.
+  const formulas = {
+    factorial: `${n}!`,
+    factorial_pm1: `${n}! + 1`,
+    powers: `2^${n}`,
+    powers3: `3^${n}`,
+    mersenne: `2^${n} - 1`,
+    fermat: `2^(2^${n}) + 1`,
+    cullen: `${n} × 2^${n} + 1`,
+    woodall: `${n} × 2^${n} - 1`,
+    primorial_pm1: `${n}# + 1`,
+    bell: `B_${n}`,
+    fibonacci: `F_${n}`,
+    fibonacci_prime: `F_${n}`,
+    lucas: `L_${n}`,
+    lucas_prime: `L_${n}`,
+    pell: `P_${n}`,
+    catalan: `C_${n}`,
+    squares: `${n}^2`,
+    cubes: `${n}^3`,
+    triangular: `${n}(${n} + 1) / 2`,
+    pentagonal: `${n}(3${n} - 1) / 2`,
+    polygonal: `${n}(2${n} - 1)`,
+    repunit: `R_${n}`,
+    partitions: `p(${n})`,
+    binomial: `C(2${n}, ${n})`
+  };
+
+  // Keep small values readable; always compact the factorial and Bell families.
+  if (formulas[family] && (value.length > 24 ||
+      family === "factorial" || family === "factorial_pm1" ||
+      family === "bell")) {
+    return formulas[family];
   }
-  return record.value ?? "No value reported";
+
+  // For other huge values, use a readable approximation rather than
+  // pretending an unrelated number is a factorial or a power.
+  if (value.length > 30 && /^\\d+$/.test(value)) {
+    const mantissa = value[0] + (value.length > 1 ? "." + value.slice(1, 6) : "");
+    return `≈ ${mantissa} × 10^${value.length - 1}`;
+  }
+
+  return exact;
 }
 
 async function loadFamily(family) {
