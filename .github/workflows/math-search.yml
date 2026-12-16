@@ -3,6 +3,8 @@ name: Math Discovery Hub
 on:
   workflow_dispatch:
   schedule:
+    # GitHub's minimum supported schedule interval is 5 minutes.
+    # Each scheduled run performs five search cycles, one per minute.
     - cron: "*/5 * * * *"
   push:
     paths:
@@ -48,13 +50,11 @@ jobs:
             g++ -std=c++17 -O1 -Wall -Wextra "$source" -o "bin/$name"
           done
 
-      - name: Mark run start
-        run: date +%s > .run_started_at
-
-      - name: Run engines in parallel batches
+      - name: Repeat search every 60 seconds for five cycles
         shell: bash
         run: |
           set -euo pipefail
+
           run_one() {
             program="$1"
             name="$(basename "$program")"
@@ -71,12 +71,15 @@ jobs:
             echo "::endgroup::"
           }
           export -f run_one
-          printf '%s\0' bin/* | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
 
-      - name: Validate dashboard output
-        shell: bash
-        run: |
-          python3 - <<'PY'
+          for cycle in 1 2 3 4 5; do
+            cycle_started="$(date +%s)"
+            echo "========== SEARCH CYCLE $cycle / 5 =========="
+            date +%s > .run_started_at
+
+            printf '%s\\0' bin/* | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
+
+            python3 - <<'PY'
           import json
           from pathlib import Path
 
@@ -102,28 +105,34 @@ jobs:
                   if "value" not in data or "index" not in data:
                       failures.append(f"{family}: missing value/index")
                   if int(data.get("updated_at_utc", 0)) < started_at:
-                      failures.append(f"{family}: status was not refreshed in this run")
+                      failures.append(f"{family}: status was not refreshed in this cycle")
               except Exception as exc:
                   failures.append(f"{family}: invalid JSON ({exc})")
 
           if failures:
-              print("\n".join(failures))
+              print("\\n".join(failures))
               raise SystemExit(1)
 
           print(f"PASS: all {len(engines)} engines produced valid status JSON and checkpoints.")
           PY
 
-      - name: Save progress
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status/ checkpoints/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update mathematical discovery progress"
-            # Scheduled runs can overlap with another run or a manual repository edit.
-            # Rebase the generated progress on the latest main before pushing.
-            git pull --rebase -X theirs origin main
-            git push
-          else
-            echo "No progress files changed."
-          fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add status/ checkpoints/
+            if ! git diff --cached --quiet; then
+              git commit -m "Update mathematical discovery progress (cycle $cycle)"
+              git pull --rebase -X theirs origin main
+              git push
+            else
+              echo "No progress files changed in cycle $cycle."
+            fi
+
+            elapsed=$(( $(date +%s) - cycle_started ))
+            remaining=$(( 60 - elapsed ))
+            if [ "$cycle" -lt 5 ] && [ "$remaining" -gt 0 ]; then
+              echo "Waiting ${remaining}s to keep the next cycle on a 60-second cadence."
+              sleep "$remaining"
+            fi
+          done
+
+          echo "Completed five approximately one-minute search cycles."
