@@ -12,7 +12,7 @@ on:
 
   # Automatically run every 15 minutes.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "* * * * *"
 
   # Allow manual starts.
   workflow_dispatch:
