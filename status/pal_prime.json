@@ -1,10 +1,10 @@
 {
   "family": "pal_prime",
   "name": "Palindromic Primes",
-  "index": 175,
-  "value": "151",
+  "index": 200,
+  "value": "191",
   "digits": 3,
-  "matches_found_this_run": 1,
+  "matches_found_this_run": 2,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797430063
+  "updated_at_utc": 1797430123
 }
