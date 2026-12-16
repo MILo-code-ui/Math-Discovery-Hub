@@ -205,19 +205,19 @@ a { color: var(--cyan); }
 
 <div class="notice">
   <strong>Automatic start is enabled.</strong>
-  GitHub Actions starts after a push to the main branch
-  and is scheduled to run every 15 minutes.
-  GitHub may delay scheduled runs. This is not an uninterrupted
-  24/7 process.
+  GitHub Actions is scheduled to run every minute.
+  GitHub may delay or skip scheduled starts during busy periods.
+  Each run is a short batch, not an uninterrupted 24/7 process.
+  Use OPEN / RUN WORKFLOW to start one manually in GitHub Actions.
 </div>
 
 <div class="toolbar">
   <button class="start" onclick="openStart()">
-    ▶ START SEARCH
+    ▶ OPEN / RUN WORKFLOW
   </button>
 
   <button class="stop" onclick="openStop()">
-    ■ STOP / CANCEL
+    ■ VIEW / CANCEL RUNS
   </button>
 
   <button onclick="refreshData()">
