@@ -77,7 +77,7 @@ jobs:
             echo "========== SEARCH CYCLE $cycle / 5 =========="
             date +%s > .run_started_at
 
-            printf '%s\\0' bin/* | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
+            find bin -maxdepth 1 -type f -print0 | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
 
             python3 - <<'PY'
           import json
