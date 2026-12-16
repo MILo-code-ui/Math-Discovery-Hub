@@ -1,9 +1,9 @@
 {
   "family": "lucas",
   "name": "Lucas numbers",
-  "index": 300,
-  "value": "307117408681677775627454015213540802567633602980232062717348999",
-  "digits": 63,
+  "index": 325,
+  "value": "51522323599677629496737990329528638956583548304378053615581043535682",
+  "digits": 68,
   "note": "Exact Lucas number using arbitrary-precision integers.",
-  "updated_at_utc": 1797457309
+  "updated_at_utc": 1797457369
 }
