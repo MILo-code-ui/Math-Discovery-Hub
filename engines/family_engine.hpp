@@ -17,12 +17,38 @@
 namespace mdh {
 using boost::multiprecision::cpp_int;
 
+inline uint64_t multiply_mod64(uint64_t a, uint64_t b, uint64_t mod) {
+    return static_cast<uint64_t>((static_cast<__uint128_t>(a) * b) % mod);
+}
+inline uint64_t power_mod64(uint64_t base, uint64_t exponent, uint64_t mod) {
+    uint64_t result = 1;
+    while (exponent) {
+        if (exponent & 1) result = multiply_mod64(result, base, mod);
+        base = multiply_mod64(base, base, mod);
+        exponent >>= 1;
+    }
+    return result;
+}
+// Deterministic Miller-Rabin for every unsigned 64-bit integer.
 inline bool prime64(uint64_t n) {
     if (n < 2) return false;
-    if (n % 2 == 0) return n == 2;
-    if (n % 3 == 0) return n == 3;
-    for (uint64_t d = 5; d <= n / d; d += 6)
-        if (n % d == 0 || n % (d + 2) == 0) return false;
+    const uint64_t small[] = {2,3,5,7,11,13,17,19,23,29,31,37};
+    for (uint64_t p : small) if (n % p == 0) return n == p;
+    uint64_t d = n - 1;
+    unsigned s = 0;
+    while ((d & 1) == 0) { d >>= 1; ++s; }
+    const uint64_t bases[] = {2ULL,325ULL,9375ULL,28178ULL,450775ULL,9780504ULL,1795265022ULL};
+    for (uint64_t base : bases) {
+        if (base % n == 0) continue;
+        uint64_t x = power_mod64(base % n, d, n);
+        if (x == 1 || x == n - 1) continue;
+        bool passed = false;
+        for (unsigned r = 1; r < s; ++r) {
+            x = multiply_mod64(x, x, n);
+            if (x == n - 1) { passed = true; break; }
+        }
+        if (!passed) return false;
+    }
     return true;
 }
 inline uint64_t divisor_sum(uint64_t n) {
