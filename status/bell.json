@@ -1,9 +1,9 @@
 {
   "family": "bell",
   "name": "Bell Numbers",
-  "index": 25,
-  "value": "4638590332229999353",
-  "digits": 19,
+  "index": 50,
+  "value": "185724268771078270438257767181908917499221852770",
+  "digits": 48,
   "matches_found_this_run": 25,
-  "updated_at_utc": 1797424078
+  "updated_at_utc": 1797424654
 }

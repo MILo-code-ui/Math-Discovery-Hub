@@ -1,0 +1,10 @@
+{
+  "family": "perfect",
+  "name": "Perfect Numbers",
+  "index": 25,
+  "value": "137438691328",
+  "digits": 12,
+  "matches_found_this_run": 7,
+  "note": "Euclid–Euler perfect numbers from prime exponents up to 31; larger exponents need a stronger primality engine.",
+  "updated_at_utc": 1797424654
+}

@@ -1,0 +1,10 @@
+{
+  "family": "pythagorean",
+  "name": "Pythagorean Triples",
+  "index": 25,
+  "value": "25",
+  "digits": 2,
+  "matches_found_this_run": 7,
+  "note": "Hypotenuse values of integer Pythagorean triples; search uses an O(n) bounded scan.",
+  "updated_at_utc": 1797424654
+}

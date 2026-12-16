@@ -1,0 +1,10 @@
+{
+  "family": "factorial_pm1",
+  "name": "Factorial Plus One",
+  "index": 25,
+  "value": "15511210043330985984000001",
+  "digits": 26,
+  "matches_found_this_run": 25,
+  "note": "n! + 1 candidate sequence; primality is not asserted for arbitrary-size values.",
+  "updated_at_utc": 1797424654
+}

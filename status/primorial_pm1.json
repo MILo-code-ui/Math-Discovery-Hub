@@ -1,0 +1,10 @@
+{
+  "family": "primorial_pm1",
+  "name": "Primorial Plus One",
+  "index": 25,
+  "value": "223092871",
+  "digits": 9,
+  "matches_found_this_run": 25,
+  "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
+  "updated_at_utc": 1797424654
+}
