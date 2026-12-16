@@ -1,61 +1,48 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math Discovery Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathDiscoveryHub</title>
 
 <style>
 :root {
   color-scheme: dark;
   --bg: #080d19;
-  --panel: #111a2d;
-  --line: #263653;
-  --text: #eef4ff;
+  --panel: #111b30;
+  --line: #293b59;
+  --text: #edf4ff;
   --muted: #9aacc8;
   --cyan: #53d9ff;
-  --violet: #a78bfa;
   --green: #4ade80;
+  --red: #fb7185;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 20% 0%, #172b50 0, transparent 38%),
+    radial-gradient(ellipse at 20% 0%, #172b50, transparent 40%),
     var(--bg);
   color: var(--text);
-  font: 15px/1.5 Inter, ui-sans-serif, system-ui, Segoe UI, sans-serif;
+  font: 15px/1.5 system-ui, Segoe UI, sans-serif;
 }
 
 header {
-  padding: 32px max(20px, calc((100% - 1400px)/2));
+  padding: 28px max(20px, calc((100% - 1400px)/2));
   border-bottom: 1px solid var(--line);
-  background: #080d19cc;
-  backdrop-filter: blur(14px);
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  background: #080d19ee;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(26px, 4vw, 42px);
-  letter-spacing: -1.5px;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -1px;
 }
 
-h1 span {
-  color: var(--cyan);
-}
-
-.sub {
-  color: var(--muted);
-  margin-top: 5px;
-}
+h1 span { color: var(--cyan); }
 
 main {
   max-width: 1400px;
@@ -63,38 +50,31 @@ main {
   padding: 24px 20px 60px;
 }
 
-.top {
+.muted { color: var(--muted); font-size: 13px; }
+
+.stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-bottom: 20px;
 }
 
 .card, .engine {
   background: linear-gradient(145deg, #15213a, #0e1729);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 15px;
   padding: 17px;
-  box-shadow: 0 12px 40px #0002;
 }
 
 .metric {
   font-size: 27px;
   font-weight: 750;
-  letter-spacing: -1px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .toolbar {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  align-items: center;
-  margin: 20px 0;
+  gap: 10px;
+  margin: 22px 0;
 }
 
 button, input, select {
@@ -103,95 +83,89 @@ button, input, select {
   background: #17243b;
   border: 1px solid #344968;
   border-radius: 10px;
-  padding: 10px 13px;
+  padding: 11px 14px;
 }
 
 button {
   cursor: pointer;
+  font-weight: 650;
 }
 
-button.primary {
-  background: linear-gradient(90deg, #087ea4, #5b4bc4);
-  border: 0;
-  font-weight: 700;
+button:hover { filter: brightness(1.2); }
+
+.start {
+  background: #087c53;
+  border-color: #087c53;
 }
 
-button:hover {
-  filter: brightness(1.15);
+.stop {
+  background: #8e2940;
+  border-color: #8e2940;
 }
 
 input {
-  min-width: 230px;
   flex: 1;
+  min-width: 220px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 12px;
 }
 
 .engine {
-  min-height: 180px;
+  min-height: 175px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.engine h3 {
-  font-size: 16px;
-  margin: 0;
-}
+.engine h3 { margin: 0; font-size: 16px; }
 
-.engine .value {
-  font: 600 13px/1.5 ui-monospace, Consolas, monospace;
-  overflow-wrap: anywhere;
+.value {
+  font: 600 13px/1.5 Consolas, monospace;
   color: #b9eaff;
-  max-height: 58px;
+  overflow-wrap: anywhere;
+  max-height: 65px;
   overflow: hidden;
 }
 
 .pill {
-  display: inline-flex;
+  display: inline-block;
   align-self: flex-start;
   border: 1px solid #38516d;
-  border-radius: 99px;
+  border-radius: 30px;
   padding: 2px 9px;
-  color: var(--muted);
   font-size: 11px;
+  color: var(--muted);
 }
 
 .meta {
+  margin-top: auto;
   display: flex;
   justify-content: space-between;
-  margin-top: auto;
   color: var(--muted);
   font-size: 12px;
 }
 
-a {
-  color: var(--cyan);
+.notice {
+  background: #302713;
+  border: 1px solid #80642f;
+  color: #ffe3a3;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 20px;
 }
 
-.warning {
-  border: 1px solid #8b6b32;
-  background: #392b13;
-  color: #ffe3a3;
-  padding: 13px 15px;
-  border-radius: 12px;
-  margin: 18px 0;
-}
+a { color: var(--cyan); }
 
 @media(max-width:800px) {
-  .top {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .stats { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media(max-width:460px) {
-  .top {
-    grid-template-columns: 1fr;
-  }
+@media(max-width:450px) {
+  .stats { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -200,18 +174,17 @@ a {
 
 <header>
   <h1>Math <span>Discovery</span> Hub</h1>
-  <div class="sub">
-    50 independent C++ family engines · persistent checkpoints · GitHub Actions
+  <div class="muted">
+    50 mathematical search engines · Automatic GitHub Actions
   </div>
 </header>
 
 <main>
 
-<div class="top">
-
+<section class="stats">
   <div class="card">
-    <div class="muted">Number families</div>
-    <div class="metric" id="families">50</div>
+    <div class="muted">Mathematical families</div>
+    <div class="metric">50</div>
   </div>
 
   <div class="card">
@@ -220,230 +193,283 @@ a {
   </div>
 
   <div class="card">
-    <div class="muted">Latest update</div>
-    <div class="metric" style="font-size:18px" id="updated">—</div>
+    <div class="muted">Latest saved update</div>
+    <div class="metric" id="updated" style="font-size:17px">—</div>
   </div>
 
   <div class="card">
-    <div class="muted">Refresh interval</div>
-    <div class="metric">30s</div>
+    <div class="muted">Dashboard refresh</div>
+    <div class="metric">30 sec</div>
   </div>
+</section>
 
-</div>
-
-<div class="warning">
-  <b>Research note:</b>
-  This dashboard reports each engine's latest generated value.
-  A candidate marked as a probable-prime hit is not automatically a proof.
-  Some families are exploratory approximations, not exhaustive record searches.
-  GitHub Actions has usage limits and is not an unlimited 24/7 machine.
+<div class="notice">
+  <strong>Automatic start is enabled.</strong>
+  GitHub Actions starts after a push to the main branch
+  and is scheduled to run every 15 minutes.
+  GitHub may delay scheduled runs. This is not an uninterrupted
+  24/7 process.
 </div>
 
 <div class="toolbar">
+  <button class="start" onclick="openStart()">
+    ▶ START SEARCH
+  </button>
 
-  <input id="filter" placeholder="Search number families…">
+  <button class="stop" onclick="openStop()">
+    ■ STOP / CANCEL
+  </button>
+
+  <button onclick="refreshData()">
+    ↻ REFRESH
+  </button>
+
+  <input
+    id="filter"
+    placeholder="Search mathematical families..."
+  >
 
   <select id="sort">
-    <option value="name">Sort: name</option>
-    <option value="digits">Sort: digit length</option>
-    <option value="index">Sort: search index</option>
+    <option value="name">Sort by name</option>
+    <option value="digits">Sort by digits</option>
+    <option value="index">Sort by progress</option>
   </select>
-
-  <button class="primary" onclick="refresh()">
-    ↻ Refresh data
-  </button>
-
-  <button onclick="openActions()">
-    Run all engines ↗
-  </button>
-
-  <button onclick="openActions()">
-    Open GitHub Actions ↗
-  </button>
-
 </div>
 
+<div class="muted" id="connection">
+  Connecting to GitHub status files...
+</div>
+
+<h2>Search engines</h2>
 <div class="grid" id="grid"></div>
 
 </main>
 
 <script>
+"use strict";
 
-// Automatically detect the GitHub Pages repository.
-const owner = location.hostname.split(".")[0];
-const repo = location.pathname.split("/").filter(Boolean)[0] || "";
+// Detect GitHub Pages repository information.
+const parts = location.pathname.split("/").filter(Boolean);
 
-function openActions() {
-  if (!repo) {
-    alert("Open this dashboard through your GitHub Pages repository URL.");
+const owner = location.hostname.endsWith(".github.io")
+  ? location.hostname.replace(".github.io", "")
+  : "";
+
+const repo = parts[0] || "";
+
+const branch = "main";
+
+const actionsBase = owner && repo
+  ? `https://github.com/${owner}/${repo}/actions`
+  : null;
+
+function openStart() {
+  if (!actionsBase) {
+    alert("Open this dashboard through GitHub Pages first.");
     return;
   }
 
-  const url =
-    `https://github.com/${owner}/${repo}/actions/workflows/math-search.yml`;
-
-  window.open(url, "_blank");
+  window.open(
+    `${actionsBase}/workflows/math-search.yml`,
+    "_blank"
+  );
 }
 
-// All 50 mathematical families.
+function openStop() {
+  if (!actionsBase) {
+    alert("Open this dashboard through GitHub Pages first.");
+    return;
+  }
+
+  window.open(`${actionsBase}/runs`, "_blank");
+}
+
+// Stop/cancel must be confirmed in GitHub Actions.
+// The dashboard does not have a public authentication token.
+
 const families = [
-  {id:"prime",name:"Prime numbers"},
-  {id:"fibonacci",name:"Fibonacci numbers"},
-  {id:"lucas",name:"Lucas numbers"},
-  {id:"powers",name:"Powers of 2"},
-  {id:"powers3",name:"Powers of 3"},
-  {id:"squares",name:"Square numbers"},
-  {id:"cubes",name:"Cube numbers"},
-  {id:"triangular",name:"Triangular numbers"},
-  {id:"pentagonal",name:"Pentagonal numbers"},
-  {id:"polygonal",name:"Hexagonal numbers"},
-  {id:"factorial",name:"Factorials"},
-  {id:"catalan",name:"Catalan numbers"},
-  {id:"pell",name:"Pell numbers"},
-  {id:"bell",name:"Bell numbers"},
-  {id:"mersenne",name:"Mersenne prime candidates"},
-  {id:"fermat",name:"Fermat numbers"},
-  {id:"twin",name:"Twin-prime pairs"},
-  {id:"sophie_germain",name:"Sophie Germain primes"},
-  {id:"safe_prime",name:"Safe primes"},
-  {id:"factorial_pm1",name:"Factorial plus/minus one"},
-  {id:"primorial_pm1",name:"Primorial plus/minus one"},
-  {id:"cullen",name:"Cullen numbers"},
-  {id:"woodall",name:"Woodall numbers"},
-  {id:"repunit",name:"Repunit numbers"},
-  {id:"fibonacci_prime",name:"Fibonacci primes"},
-  {id:"lucas_prime",name:"Lucas primes"},
-  {id:"ap_primes",name:"Primes in arithmetic progression"},
-  {id:"pal_prime",name:"Palindromic primes"},
-  {id:"gaussian_prime",name:"Gaussian primes"},
-  {id:"perfect",name:"Even perfect numbers"},
-  {id:"abundant",name:"Abundant numbers"},
-  {id:"deficient",name:"Deficient numbers"},
-  {id:"squarefree",name:"Squarefree numbers"},
-  {id:"powerful",name:"Powerful numbers"},
-  {id:"smooth",name:"5-smooth numbers"},
-  {id:"highly_composite",name:"Highly composite numbers"},
-  {id:"highly_abundant",name:"Highly abundant numbers"},
-  {id:"colossally_abundant",name:"Colossally abundant candidates"},
-  {id:"amicable",name:"Amicable pairs"},
-  {id:"harshad",name:"Harshad numbers"},
-  {id:"palindrome",name:"Palindromic numbers"},
-  {id:"automorphic",name:"Automorphic numbers"},
-  {id:"kaprekar",name:"Kaprekar numbers"},
-  {id:"evil",name:"Evil numbers"},
-  {id:"odious",name:"Odious numbers"},
-  {id:"pythagorean",name:"Pythagorean triples"},
-  {id:"egyptian",name:"Egyptian fraction decompositions"},
-  {id:"partitions",name:"Integer partitions"},
-  {id:"continued_fraction",name:"Continued-fraction convergents"},
-  {id:"binomial",name:"Binomial coefficients"}
-];
+  ["prime","Prime numbers"],
+  ["fibonacci","Fibonacci numbers"],
+  ["lucas","Lucas numbers"],
+  ["powers","Powers of 2"],
+  ["powers3","Powers of 3"],
+  ["squares","Square numbers"],
+  ["cubes","Cube numbers"],
+  ["triangular","Triangular numbers"],
+  ["pentagonal","Pentagonal numbers"],
+  ["polygonal","Hexagonal numbers"],
+  ["factorial","Factorials"],
+  ["catalan","Catalan numbers"],
+  ["pell","Pell numbers"],
+  ["bell","Bell numbers"],
+  ["mersenne","Mersenne numbers"],
+  ["fermat","Fermat numbers"],
+  ["twin","Twin primes"],
+  ["sophie_germain","Sophie Germain primes"],
+  ["safe_prime","Safe primes"],
+  ["factorial_pm1","Factorial plus/minus one"],
+  ["primorial_pm1","Primorial plus/minus one"],
+  ["cullen","Cullen numbers"],
+  ["woodall","Woodall numbers"],
+  ["repunit","Repunit numbers"],
+  ["fibonacci_prime","Fibonacci primes"],
+  ["lucas_prime","Lucas primes"],
+  ["ap_primes","Arithmetic progression primes"],
+  ["pal_prime","Palindromic primes"],
+  ["gaussian_prime","Gaussian primes"],
+  ["perfect","Perfect numbers"],
+  ["abundant","Abundant numbers"],
+  ["deficient","Deficient numbers"],
+  ["squarefree","Squarefree numbers"],
+  ["powerful","Powerful numbers"],
+  ["smooth","5-smooth numbers"],
+  ["highly_composite","Highly composite numbers"],
+  ["highly_abundant","Highly abundant numbers"],
+  ["colossally_abundant","Colossally abundant numbers"],
+  ["amicable","Amicable numbers"],
+  ["harshad","Harshad numbers"],
+  ["palindrome","Palindromic numbers"],
+  ["automorphic","Automorphic numbers"],
+  ["kaprekar","Kaprekar numbers"],
+  ["evil","Evil numbers"],
+  ["odious","Odious numbers"],
+  ["pythagorean","Pythagorean triples"],
+  ["egyptian","Egyptian fractions"],
+  ["partitions","Integer partitions"],
+  ["continued_fraction","Continued fractions"],
+  ["binomial","Binomial coefficients"]
+].map(([id,name]) => ({id,name}));
 
 let records = [];
 
-const esc = s =>
-  String(s ?? "").replace(/[&<>"']/g, c => ({
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
   }[c]));
+}
 
-async function refresh() {
+async function loadFamily(family) {
+  if (!owner || !repo) {
+    return {
+      family: family.id,
+      name: family.name,
+      missing: true
+    };
+  }
 
-  const results = await Promise.all(
-    families.map(async f => {
+  const url =
+    `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/status/${family.id}.json?t=${Date.now()}`;
 
-      try {
-        const r = await fetch(
-          `status/${f.id}.json?t=${Date.now()}`,
-          {cache:"no-store"}
-        );
+  try {
+    const response = await fetch(url, {
+      cache: "no-store"
+    });
 
-        if (!r.ok) throw new Error("Missing");
+    if (!response.ok) throw new Error("Not available");
 
-        return await r.json();
+    const data = await response.json();
 
-      } catch(e) {
+    return {
+      ...data,
+      family: family.id,
+      name: family.name,
+      missing: false
+    };
 
-        return {
-          family:f.id,
-          name:f.name,
-          missing:true,
-          note:"No status file yet — it appears after the first successful workflow run."
-        };
+  } catch {
+    return {
+      family: family.id,
+      name: family.name,
+      missing: true
+    };
+  }
+}
 
-      }
+async function refreshData() {
+  document.getElementById("connection").textContent =
+    "Loading latest GitHub results...";
 
-    })
+  records = await Promise.all(
+    families.map(loadFamily)
   );
 
-  records = results;
+  const loaded = records.filter(x => !x.missing);
 
   document.getElementById("loaded").textContent =
-    `${results.filter(x => !x.missing).length} / 50`;
+    `${loaded.length} / 50`;
 
-  const times = results
-    .filter(x => x.updated_at_utc)
-    .map(x => x.updated_at_utc);
+  const timestamps = loaded
+    .map(x => Number(x.updated_at_utc))
+    .filter(x => Number.isFinite(x) && x > 0);
 
   document.getElementById("updated").textContent =
-    times.length
-      ? new Date(Math.max(...times)*1000).toLocaleString()
-      : "Not run yet";
+    timestamps.length
+      ? new Date(Math.max(...timestamps) * 1000).toLocaleString()
+      : "Not yet updated";
+
+  document.getElementById("connection").textContent =
+    `Connected to GitHub. ${loaded.length} status files available.`;
 
   render();
 }
 
 function render() {
-
-  const q = document
-    .getElementById("filter")
-    .value.toLowerCase();
+  const query =
+    document.getElementById("filter").value.toLowerCase();
 
   const sort = document.getElementById("sort").value;
 
-  let arr = records.filter(x =>
-    (x.name || x.family).toLowerCase().includes(q)
+  let items = records.filter(x =>
+    x.name.toLowerCase().includes(query) ||
+    x.family.toLowerCase().includes(query)
   );
 
-  arr.sort((a,b) =>
-    sort === "digits"
-      ? (b.digits || 0) - (a.digits || 0)
-      : sort === "index"
-        ? (b.index || 0) - (a.index || 0)
-        : (a.name || "").localeCompare(b.name || "")
-  );
+  items.sort((a,b) => {
+    if (sort === "digits") {
+      return (b.digits || 0) - (a.digits || 0);
+    }
+
+    if (sort === "index") {
+      return (b.index || 0) - (a.index || 0);
+    }
+
+    return a.name.localeCompare(b.name);
+  });
 
   document.getElementById("grid").innerHTML =
-    arr.map(x => `
+    items.map(x => `
       <article class="engine">
-
-        <h3>${esc(x.name || x.family)}</h3>
+        <h3>${escapeHTML(x.name)}</h3>
 
         <span class="pill">
-          ${x.missing ? "WAITING" : "UPDATED"}
+          ${x.missing ? "WAITING FOR FIRST RESULT" : "RESULT SAVED"}
         </span>
 
         <div class="value">
-          ${x.missing ? "No result yet" : esc(x.value)}
+          ${x.missing
+            ? "No result file available yet."
+            : escapeHTML(x.value ?? "No value reported")}
         </div>
 
         <div class="muted">
-          ${esc(x.note || "")}
+          ${escapeHTML(x.note || "")}
         </div>
 
         <div class="meta">
           <span>
-            ${x.digits ? x.digits.toLocaleString()+" digits" : "—"}
+            ${x.digits
+              ? Number(x.digits).toLocaleString() + " digits"
+              : "—"}
           </span>
 
           <span>
-            step ${(x.index || 0).toLocaleString()}
+            Step ${Number(x.index || 0).toLocaleString()}
           </span>
         </div>
-
       </article>
     `).join("");
 }
@@ -454,10 +480,11 @@ document.getElementById("filter")
 document.getElementById("sort")
   .addEventListener("change", render);
 
-refresh();
+// Initial load.
+refreshData();
 
-setInterval(refresh, 30000);
-
+// Refresh saved data every 30 seconds.
+setInterval(refreshData, 30000);
 </script>
 
 </body>
