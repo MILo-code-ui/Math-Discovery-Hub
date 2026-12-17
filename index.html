@@ -406,23 +406,16 @@ function subtractUnsignedDecimals(a, b) {
   return out.replace(/^0+(?=\d)/, "");
 }
 
-function exactAnchorFormula(value) {
-  // Find the largest exact integer power base^exponent <= value,
-  // testing bases 2 through 10 and exponents >= 2. Decimal-string
-  // arithmetic avoids BigInt limits and preserves every digit exactly.
-  if (!/^\d+$/.test(value) || value.length < 2) return value;
-
-  let bestPower = "1";
-  let bestBase = 10;
+function largestPowerTerm(value) {
+  let best = "1";
+  let bestBase = 2;
   let bestExponent = 0;
-
   for (let base = 2; base <= 10; base++) {
     let power = String(base * base);
     let exponent = 2;
-
     while (compareUnsignedDecimals(power, value) <= 0) {
-      if (compareUnsignedDecimals(power, bestPower) > 0) {
-        bestPower = power;
+      if (compareUnsignedDecimals(power, best) > 0) {
+        best = power;
         bestBase = base;
         bestExponent = exponent;
       }
@@ -430,9 +423,56 @@ function exactAnchorFormula(value) {
       exponent++;
     }
   }
+  return { value: best, text: bestBase + "^" + bestExponent };
+}
 
-  const offset = subtractUnsignedDecimals(value, bestPower);
-  return "N = " + bestBase + "^" + bestExponent + " + " + offset;
+function largestFactorialTerm(value) {
+  // Keep factorial searching bounded so very large offsets stay responsive.
+  // Decimal-string arithmetic keeps every candidate exact.
+  if (value.length > 1000) return null;
+  let factorial = "2";
+  let best = null;
+  for (let n = 2; n <= 5000; n++) {
+    if (compareUnsignedDecimals(factorial, value) > 0) break;
+    best = { value: factorial, text: n + "!" };
+    factorial = multiplyDecimalBySmall(factorial, n + 1);
+  }
+  return best;
+}
+
+function compactExactOffset(value) {
+  if (value === "0") return "0";
+  let remaining = value;
+  const terms = [];
+
+  // Greedily subtract the largest exact power/factorial term. Every
+  // subtraction is decimal-string arithmetic, so the sum remains exact.
+  for (let count = 0; count < 64 && remaining !== "0"; count++) {
+    const power = largestPowerTerm(remaining);
+    const factorial = largestFactorialTerm(remaining);
+    let chosen = power;
+    if (factorial &&
+        compareUnsignedDecimals(factorial.value, chosen.value) > 0) {
+      chosen = factorial;
+    }
+
+    if (!chosen || chosen.value === "1") break;
+    terms.push(chosen.text);
+    remaining = subtractUnsignedDecimals(remaining, chosen.value);
+  }
+
+  if (remaining !== "0") terms.push(remaining);
+  return terms.length ? terms.join(" + ") : value;
+}
+
+function exactAnchorFormula(value) {
+  // Choose the largest power base^exponent <= N, then express the exact
+  // remainder compactly using powers and (for manageable sizes) factorials.
+  if (!/^[0-9]+$/.test(value) || value.length < 2) return value;
+
+  const anchor = largestPowerTerm(value);
+  const offset = subtractUnsignedDecimals(value, anchor.value);
+  return "N = " + anchor.text + " + (" + compactExactOffset(offset) + ")";
 }
 
 function displayValue(record) {
