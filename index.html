@@ -426,43 +426,29 @@ function largestPowerTerm(value) {
   return { value: best, text: bestBase + "^" + bestExponent };
 }
 
-function largestFactorialTerm(value) {
-  // Keep factorial searching bounded so very large offsets stay responsive.
-  // Decimal-string arithmetic keeps every candidate exact.
-  if (value.length > 1000) return null;
-  let factorial = "2";
-  let best = null;
-  for (let n = 2; n <= 5000; n++) {
-    if (compareUnsignedDecimals(factorial, value) > 0) break;
-    best = { value: factorial, text: n + "!" };
-    factorial = multiplyDecimalBySmall(factorial, n + 1);
-  }
-  return best;
-}
-
 function compactExactOffset(value) {
   if (value === "0") return "0";
-  let remaining = value;
-  const terms = [];
 
-  // Greedily subtract the largest exact power/factorial term. Every
-  // subtraction is decimal-string arithmetic, so the sum remains exact.
-  for (let count = 0; count < 64 && remaining !== "0"; count++) {
-    const power = largestPowerTerm(remaining);
-    const factorial = largestFactorialTerm(remaining);
-    let chosen = power;
-    if (factorial &&
-        compareUnsignedDecimals(factorial.value, chosen.value) > 0) {
-      chosen = factorial;
+  // Keep rendering cheap: find at most ONE compact term, then show the
+  // exact remainder. Avoid repeated factorial/power decomposition loops.
+  const power = largestPowerTerm(value);
+  let chosen = power;
+
+  // Factorials are only checked for modest offsets; larger values skip this.
+  if (value.length <= 80) {
+    let factorial = "2";
+    for (let n = 2; n <= 300; n++) {
+      if (compareUnsignedDecimals(factorial, value) > 0) break;
+      if (compareUnsignedDecimals(factorial, chosen.value) > 0) {
+        chosen = { value: factorial, text: n + "!" };
+      }
+      factorial = multiplyDecimalBySmall(factorial, n + 1);
     }
-
-    if (!chosen || chosen.value === "1") break;
-    terms.push(chosen.text);
-    remaining = subtractUnsignedDecimals(remaining, chosen.value);
   }
 
-  if (remaining !== "0") terms.push(remaining);
-  return terms.length ? terms.join(" + ") : value;
+  if (!chosen || chosen.value === "1") return value;
+  const remainder = subtractUnsignedDecimals(value, chosen.value);
+  return remainder === "0" ? chosen.text : chosen.text + " + " + remainder;
 }
 
 function exactAnchorFormula(value) {
