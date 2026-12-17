@@ -1,10 +1,10 @@
 {
   "family": "squares",
   "name": "Square Numbers",
-  "index": 425,
-  "value": "180625",
+  "index": 450,
+  "value": "202500",
   "digits": 6,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797472888
+  "updated_at_utc": 1797472948
 }
