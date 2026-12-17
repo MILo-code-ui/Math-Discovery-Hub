@@ -1,10 +1,10 @@
 {
   "family": "evil",
   "name": "Evil Numbers",
-  "index": 950,
-  "value": "948",
+  "index": 975,
+  "value": "975",
   "digits": 3,
-  "matches_found_this_run": 12,
+  "matches_found_this_run": 13,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797519651
+  "updated_at_utc": 1797519681
 }
