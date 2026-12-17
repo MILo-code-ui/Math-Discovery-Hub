@@ -380,7 +380,7 @@ function exactAnchorFormula(value) {
   const offsetTail = value.slice(1);
   const offset = (offsetFirstDigit + offsetTail).replace(/^0+(?=\d)/, "");
 
-  return "10^" + (value.length - 1) + " + " + offset;
+  return "N = 10^(" + value.length + " - 1) + " + offset;
 }
 
 function displayValue(record) {
