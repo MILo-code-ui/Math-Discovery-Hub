@@ -1,10 +1,10 @@
 {
   "family": "kaprekar",
   "name": "Kaprekar Numbers",
-  "index": 650,
+  "index": 675,
   "value": "297",
   "digits": 3,
   "matches_found_this_run": 0,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797516724
+  "updated_at_utc": 1797516783
 }
