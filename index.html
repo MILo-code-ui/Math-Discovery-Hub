@@ -369,18 +369,70 @@ function commaInteger(value) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+function compareUnsignedDecimals(a, b) {
+  a = a.replace(/^0+(?=\\d)/, "");
+  b = b.replace(/^0+(?=\\d)/, "");
+  if (a.length !== b.length) return a.length < b.length ? -1 : 1;
+  return a === b ? 0 : (a < b ? -1 : 1);
+}
+
+function multiplyDecimalBySmall(value, multiplier) {
+  let carry = 0;
+  let out = "";
+  for (let i = value.length - 1; i >= 0; i--) {
+    const product = (value.charCodeAt(i) - 48) * multiplier + carry;
+    out = String(product % 10) + out;
+    carry = Math.floor(product / 10);
+  }
+  while (carry > 0) {
+    out = String(carry % 10) + out;
+    carry = Math.floor(carry / 10);
+  }
+  return out.replace(/^0+(?=\\d)/, "");
+}
+
+function subtractUnsignedDecimals(a, b) {
+  // Requires a >= b. Both inputs are non-negative decimal integer strings.
+  let borrow = 0;
+  let out = "";
+  let j = b.length - 1;
+  for (let i = a.length - 1; i >= 0; i--, j--) {
+    let digit = (a.charCodeAt(i) - 48) - borrow -
+      (j >= 0 ? b.charCodeAt(j) - 48 : 0);
+    borrow = digit < 0 ? 1 : 0;
+    if (borrow) digit += 10;
+    out = String(digit) + out;
+  }
+  return out.replace(/^0+(?=\\d)/, "");
+}
+
 function exactAnchorFormula(value) {
-  // Use the nearest lower power of ten as an exact, compact anchor.
-  // This is string-based, so even millions-of-digits values do not require
-  // constructing enormous BigInts or searching millions of factorials/powers.
-  if (!/^\d+$/.test(value) || value.length < 2) return value;
+  // Find the largest exact integer power base^exponent <= value,
+  // testing bases 2 through 10 and exponents >= 2. Decimal-string
+  // arithmetic avoids BigInt limits and preserves every digit exactly.
+  if (!/^\\d+$/.test(value) || value.length < 2) return value;
 
-  const firstDigit = Number(value[0]);
-  const offsetFirstDigit = String(firstDigit - 1);
-  const offsetTail = value.slice(1);
-  const offset = (offsetFirstDigit + offsetTail).replace(/^0+(?=\d)/, "");
+  let bestPower = "1";
+  let bestBase = 10;
+  let bestExponent = 0;
 
-  return "N = 10^" + (value.length - 1) + " + " + offset;
+  for (let base = 2; base <= 10; base++) {
+    let power = String(base * base);
+    let exponent = 2;
+
+    while (compareUnsignedDecimals(power, value) <= 0) {
+      if (compareUnsignedDecimals(power, bestPower) > 0) {
+        bestPower = power;
+        bestBase = base;
+        bestExponent = exponent;
+      }
+      power = multiplyDecimalBySmall(power, base);
+      exponent++;
+    }
+  }
+
+  const offset = subtractUnsignedDecimals(value, bestPower);
+  return "N = " + bestBase + "^" + bestExponent + " + " + offset;
 }
 
 function displayValue(record) {
