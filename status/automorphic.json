@@ -1,10 +1,10 @@
 {
   "family": "automorphic",
   "name": "Automorphic Numbers",
-  "index": 625,
-  "value": "625",
+  "index": 650,
+  "value": "650",
   "digits": 3,
-  "matches_found_this_run": 1,
-  "matches": ["625"],
-  "updated_at_utc": 1797516604
+  "matches_found_this_run": 0,
+  "matches": [],
+  "updated_at_utc": 1797516663
 }
