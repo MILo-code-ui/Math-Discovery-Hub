@@ -2,10 +2,6 @@ name: Math Discovery Hub
 
 on:
   workflow_dispatch:
-  schedule:
-    # GitHub's minimum supported schedule interval is 5 minutes.
-    # Each scheduled run performs five search cycles, one per minute.
-    - cron: "* * * * *"
   push:
     paths:
       - "engines/**"
