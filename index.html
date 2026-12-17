@@ -370,8 +370,8 @@ function commaInteger(value) {
 }
 
 function compareUnsignedDecimals(a, b) {
-  a = a.replace(/^0+(?=\\d)/, "");
-  b = b.replace(/^0+(?=\\d)/, "");
+  a = a.replace(/^0+(?=\d)/, "");
+  b = b.replace(/^0+(?=\d)/, "");
   if (a.length !== b.length) return a.length < b.length ? -1 : 1;
   return a === b ? 0 : (a < b ? -1 : 1);
 }
@@ -388,7 +388,7 @@ function multiplyDecimalBySmall(value, multiplier) {
     out = String(carry % 10) + out;
     carry = Math.floor(carry / 10);
   }
-  return out.replace(/^0+(?=\\d)/, "");
+  return out.replace(/^0+(?=\d)/, "");
 }
 
 function subtractUnsignedDecimals(a, b) {
@@ -403,14 +403,14 @@ function subtractUnsignedDecimals(a, b) {
     if (borrow) digit += 10;
     out = String(digit) + out;
   }
-  return out.replace(/^0+(?=\\d)/, "");
+  return out.replace(/^0+(?=\d)/, "");
 }
 
 function exactAnchorFormula(value) {
   // Find the largest exact integer power base^exponent <= value,
   // testing bases 2 through 10 and exponents >= 2. Decimal-string
   // arithmetic avoids BigInt limits and preserves every digit exactly.
-  if (!/^\\d+$/.test(value) || value.length < 2) return value;
+  if (!/^\d+$/.test(value) || value.length < 2) return value;
 
   let bestPower = "1";
   let bestBase = 10;
