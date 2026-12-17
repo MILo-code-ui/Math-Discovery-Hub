@@ -6,5 +6,5 @@
   "digits": 2050,
   "matches_found_this_run": 25,
   "note": "n! + 1 candidate sequence; primality is not asserted for arbitrary-size values.",
-  "updated_at_utc": 1797519348
+  "updated_at_utc": 1797519502
 }
