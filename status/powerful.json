@@ -1,10 +1,10 @@
 {
   "family": "powerful",
   "name": "Powerful Numbers",
-  "index": 1025,
-  "value": "1025",
+  "index": 1050,
+  "value": "1049",
   "digits": 4,
-  "matches_found_this_run": 10,
+  "matches_found_this_run": 7,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797519741
+  "updated_at_utc": 1797519772
 }
