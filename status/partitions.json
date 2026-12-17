@@ -1,10 +1,10 @@
 {
   "family": "partitions",
   "name": "Integer Partitions",
-  "index": 450,
-  "value": "134508188001572923840",
+  "index": 475,
+  "value": "566337121865805599675",
   "digits": 21,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797472948
+  "updated_at_utc": 1797495545
 }
