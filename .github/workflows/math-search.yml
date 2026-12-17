@@ -2,6 +2,8 @@ name: Math Discovery Hub
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     paths:
       - "engines/**"
@@ -46,7 +48,7 @@ jobs:
             g++ -std=c++17 -O1 -Wall -Wextra "$source" -o "bin/$name"
           done
 
-      - name: Repeat search every 60 seconds for five cycles
+      - name: Repeat search every 30 seconds for five minutes
         shell: bash
         run: |
           set -euo pipefail
@@ -68,9 +70,9 @@ jobs:
           }
           export -f run_one
 
-          for cycle in 1 2 3 4 5; do
+          for cycle in {1..10}; do
             cycle_started="$(date +%s)"
-            echo "========== SEARCH CYCLE $cycle / 5 =========="
+            echo "========== SEARCH CYCLE $cycle / 10 =========="
             date +%s > .run_started_at
 
             find bin -maxdepth 1 -type f -print0 | xargs -0 -n 1 -P 8 bash -c 'run_one "$@"' _
@@ -124,11 +126,11 @@ jobs:
             fi
 
             elapsed=$(( $(date +%s) - cycle_started ))
-            remaining=$(( 60 - elapsed ))
-            if [ "$cycle" -lt 5 ] && [ "$remaining" -gt 0 ]; then
-              echo "Waiting ${remaining}s to keep the next cycle on a 60-second cadence."
+            remaining=$(( 30 - elapsed ))
+            if [ "$cycle" -lt 10 ] && [ "$remaining" -gt 0 ]; then
+              echo "Waiting ${remaining}s to keep the next cycle on a 30-second cadence."
               sleep "$remaining"
             fi
           done
 
-          echo "Completed five approximately one-minute search cycles."
+          echo "Completed ten approximately 30-second search cycles."
