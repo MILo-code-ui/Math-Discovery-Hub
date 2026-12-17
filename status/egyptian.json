@@ -1,10 +1,10 @@
 {
   "family": "egyptian",
   "name": "Egyptian Unit Fractions",
-  "index": 1050,
-  "value": "1/1050",
+  "index": 1075,
+  "value": "1/1075",
   "digits": 6,
   "matches_found_this_run": 25,
   "note": "Unit fraction 1/n; this family records exact Egyptian unit fractions, not a prime search.",
-  "updated_at_utc": 1797519771
+  "updated_at_utc": 1797535848
 }
