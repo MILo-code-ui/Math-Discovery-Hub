@@ -1,9 +1,9 @@
 {
   "family": "fibonacci",
   "name": "Fibonacci numbers",
-  "index": 450,
-  "value": "3061719992484545030554313848083717208111285432353738497131674799321571238149015933442805665949",
-  "digits": 94,
+  "index": 475,
+  "value": "513637207677450246125760857023446893186481668075116373246321641937144993869266524849692790595738232",
+  "digits": 99,
   "note": "Exact Fibonacci number using arbitrary-precision integers.",
-  "updated_at_utc": 1797472708
+  "updated_at_utc": 1797472768
 }
