@@ -4,7 +4,7 @@
   "index": 500,
   "value": "2300165032574323995027",
   "digits": 22,
-  "matches_found_this_run": 25,
+  "matches_found_this_run": 0,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797495605
+  "updated_at_utc": 1797495665
 }
