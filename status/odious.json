@@ -1,10 +1,10 @@
 {
   "family": "odious",
   "name": "Odious Numbers",
-  "index": 1625,
-  "value": "1624",
+  "index": 1650,
+  "value": "1648",
   "digits": 4,
   "matches_found_this_run": 12,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797558997
+  "updated_at_utc": 1797559027
 }
