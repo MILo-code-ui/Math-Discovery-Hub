@@ -1,10 +1,10 @@
 {
   "family": "polygonal",
   "name": "Hexagonal Numbers",
-  "index": 1825,
-  "value": "6659425",
+  "index": 1850,
+  "value": "6843150",
   "digits": 7,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797578771
+  "updated_at_utc": 1797578801
 }
