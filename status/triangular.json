@@ -1,10 +1,10 @@
 {
   "family": "triangular",
   "name": "Triangular Numbers",
-  "index": 1750,
-  "value": "1532125",
+  "index": 1775,
+  "value": "1576200",
   "digits": 7,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797559147
+  "updated_at_utc": 1797559177
 }
