@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 1950,
-  "value": "1950",
+  "index": 1975,
+  "value": "1975",
   "digits": 4,
-  "match_at_last_step": true,
-  "matches": ["1926", "1932", "1936", "1938", "1940", "1944", "1950"],
-  "updated_at_utc": 1797578891
+  "match_at_last_step": false,
+  "matches": ["1952", "1956", "1960", "1962", "1968", "1974"],
+  "updated_at_utc": 1797578921
 }
