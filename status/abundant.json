@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 1825,
-  "value": "1825",
+  "index": 1850,
+  "value": "1850",
   "digits": 4,
   "match_at_last_step": false,
-  "matches": ["1806", "1812", "1818", "1820", "1824"],
-  "updated_at_utc": 1797559207
+  "matches": ["1830", "1836", "1840", "1842", "1848"],
+  "updated_at_utc": 1797578771
 }
