@@ -1,10 +1,10 @@
 {
   "family": "smooth",
   "name": "5-Smooth Numbers",
-  "index": 1575,
-  "value": "1536",
+  "index": 1600,
+  "value": "1600",
   "digits": 4,
-  "matches_found_this_run": 0,
+  "matches_found_this_run": 1,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1797558937
+  "updated_at_utc": 1797558967
 }
