@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 2025,
-  "value": "2025",
+  "index": 2050,
+  "value": "2050",
   "digits": 4,
   "match_at_last_step": false,
-  "matches": ["2002", "2004", "2010", "2016", "2020", "2022", "2024"],
-  "updated_at_utc": 1797578981
+  "matches": ["2028", "2030", "2034", "2040", "2044", "2046"],
+  "updated_at_utc": 1797579011
 }
