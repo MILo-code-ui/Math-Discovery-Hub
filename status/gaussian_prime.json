@@ -1,10 +1,10 @@
 {
   "family": "gaussian_prime",
   "name": "Gaussian Primes",
-  "index": 2500,
-  "value": "2467",
+  "index": 2525,
+  "value": "2503",
   "digits": 4,
-  "matches_found_this_run": 0,
+  "matches_found_this_run": 1,
   "note": "Rational primes that remain prime in the Gaussian integers (2 or p ≡ 3 mod 4).",
-  "updated_at_utc": 1797620021
+  "updated_at_utc": 1797620051
 }
