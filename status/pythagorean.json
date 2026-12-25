@@ -1,10 +1,10 @@
 {
   "family": "pythagorean",
   "name": "Pythagorean Triples",
-  "index": 2875,
-  "value": "2875",
+  "index": 2900,
+  "value": "2900",
   "digits": 4,
-  "matches_found_this_run": 17,
+  "matches_found_this_run": 11,
   "note": "Hypotenuse values of integer Pythagorean triples; detected by the sum-of-two-squares prime-factor criterion.",
-  "updated_at_utc": 1798213650
+  "updated_at_utc": 1798221315
 }
