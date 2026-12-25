@@ -58,7 +58,14 @@ jobs:
             name="$(basename "$program")"
             echo "::group::Run $name"
             code=0
-            timeout --signal=TERM --kill-after=2s 8s "./$program" 25 || code=$?
+            if [ "$name" = "bell" ]; then
+              # Bell numbers become expensive quickly. Process one value per
+              # invocation and allow enough time for it to finish and persist
+              # its checkpoint/status before the runner can terminate it.
+              timeout --signal=TERM --kill-after=5s 60s "./$program" 1 || code=$?
+            else
+              timeout --signal=TERM --kill-after=2s 8s "./$program" 25 || code=$?
+            fi
             if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
               echo "TIME LIMIT: $name reached its 8-second batch limit."
             elif [ "$code" -ne 0 ]; then
