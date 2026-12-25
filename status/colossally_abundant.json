@@ -1,10 +1,10 @@
 {
   "family": "colossally_abundant",
   "name": "Superabundant Numbers",
-  "index": 3075,
+  "index": 3100,
   "value": "2520",
   "digits": 4,
   "matches_found_this_run": 0,
   "note": "Record-holders for sigma(n)/n (superabundant numbers); this is not the stricter colossally-abundant property.",
-  "updated_at_utc": 1798221555
+  "updated_at_utc": 1798221585
 }
