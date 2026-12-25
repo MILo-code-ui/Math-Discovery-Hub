@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 2975,
-  "value": "2975",
+  "index": 3000,
+  "value": "3000",
   "digits": 4,
-  "match_at_last_step": false,
-  "matches": ["2952", "2958", "2960", "2964", "2968", "2970"],
-  "updated_at_utc": 1798221375
+  "match_at_last_step": true,
+  "matches": ["2976", "2980", "2982", "2988", "2990", "2992", "2994", "2996", "3000"],
+  "updated_at_utc": 1798221405
 }
