@@ -1,10 +1,10 @@
 {
   "family": "sophie_germain",
   "name": "Sophie Germain Primes",
-  "index": 3375,
-  "value": "3359",
+  "index": 3400,
+  "value": "3389",
   "digits": 4,
   "matches_found_this_run": 1,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798237178
+  "updated_at_utc": 1798251735
 }
