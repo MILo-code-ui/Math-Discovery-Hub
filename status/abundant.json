@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 4000,
-  "value": "4000",
+  "index": 4025,
+  "value": "4025",
   "digits": 4,
-  "match_at_last_step": true,
-  "matches": ["3976", "3978", "3980", "3984", "3990", "3996", "4000"],
-  "updated_at_utc": 1798298648
+  "match_at_last_step": false,
+  "matches": ["4002", "4004", "4008", "4014", "4020"],
+  "updated_at_utc": 1798298678
 }
