@@ -1,10 +1,10 @@
 {
   "family": "squarefree",
   "name": "Squarefree Numbers",
-  "index": 5325,
-  "value": "5323",
+  "index": 5350,
+  "value": "5349",
   "digits": 4,
-  "matches_found_this_run": 15,
+  "matches_found_this_run": 14,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798386201
+  "updated_at_utc": 1798386231
 }
