@@ -1,10 +1,10 @@
 {
   "family": "pentagonal",
   "name": "Pentagonal Numbers",
-  "index": 5775,
-  "value": "50023050",
+  "index": 5800,
+  "value": "50457100",
   "digits": 8,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798414455
+  "updated_at_utc": 1798414485
 }
