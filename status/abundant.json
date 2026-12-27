@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 5400,
-  "value": "5400",
+  "index": 5425,
+  "value": "5425",
   "digits": 4,
-  "match_at_last_step": true,
-  "matches": ["5376", "5380", "5382", "5388", "5390", "5394", "5400"],
-  "updated_at_utc": 1798386261
+  "match_at_last_step": false,
+  "matches": ["5404", "5406", "5408", "5412", "5418", "5420", "5424"],
+  "updated_at_utc": 1798401637
 }
