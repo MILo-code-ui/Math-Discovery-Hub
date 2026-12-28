@@ -1,10 +1,10 @@
 {
   "family": "highly_abundant",
   "name": "Highly Abundant Numbers",
-  "index": 6050,
+  "index": 6075,
   "value": "5880",
   "digits": 4,
   "matches_found_this_run": 0,
   "note": "Record-holders for the sum of all positive divisors (highly abundant numbers).",
-  "updated_at_utc": 1798427458
+  "updated_at_utc": 1798427488
 }
