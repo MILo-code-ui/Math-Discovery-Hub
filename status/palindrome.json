@@ -1,10 +1,10 @@
 {
   "family": "palindrome",
   "name": "Palindromic Numbers",
-  "index": 7625,
+  "index": 7650,
   "value": "7557",
   "digits": 4,
   "matches_found_this_run": 0,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798591208
+  "updated_at_utc": 1798614498
 }
