@@ -1,10 +1,10 @@
 {
   "family": "prime",
   "name": "Prime numbers",
-  "index": 8125,
-  "value": "8123",
+  "index": 8150,
+  "value": "8147",
   "digits": 4,
   "match_at_last_step": true,
   "note": "Latest prime discovered; deterministic Miller-Rabin for uint64_t.",
-  "updated_at_utc": 1798643010
+  "updated_at_utc": 1798643040
 }
