@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 7575,
-  "value": "7575",
+  "index": 7600,
+  "value": "7600",
   "digits": 4,
-  "match_at_last_step": false,
-  "matches": ["7552", "7554", "7560", "7566", "7568", "7572"],
-  "updated_at_utc": 1798591118
+  "match_at_last_step": true,
+  "matches": ["7578", "7580", "7584", "7588", "7590", "7592", "7596", "7600"],
+  "updated_at_utc": 1798591149
 }
