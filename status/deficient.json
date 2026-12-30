@@ -1,10 +1,10 @@
 {
   "family": "deficient",
   "name": "Deficient Numbers",
-  "index": 8275,
-  "value": "8275",
+  "index": 8300,
+  "value": "8299",
   "digits": 4,
-  "matches_found_this_run": 19,
+  "matches_found_this_run": 18,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798664888
+  "updated_at_utc": 1798664918
 }
