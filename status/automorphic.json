@@ -1,10 +1,10 @@
 {
   "family": "automorphic",
   "name": "Automorphic Numbers",
-  "index": 9375,
-  "value": "9375",
+  "index": 9400,
+  "value": "9400",
   "digits": 4,
-  "matches_found_this_run": 0,
-  "matches": [],
-  "updated_at_utc": 1798755512
+  "matches_found_this_run": 1,
+  "matches": ["9376"],
+  "updated_at_utc": 1798755542
 }
