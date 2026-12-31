@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 8600,
-  "value": "8600",
+  "index": 8625,
+  "value": "8625",
   "digits": 4,
-  "match_at_last_step": true,
-  "matches": ["8576", "8580", "8586", "8592", "8596", "8598", "8600"],
-  "updated_at_utc": 1798681338
+  "match_at_last_step": false,
+  "matches": ["8604", "8610", "8616", "8620", "8622", "8624"],
+  "updated_at_utc": 1798681368
 }
