@@ -1,10 +1,10 @@
 {
   "family": "twin",
   "name": "Twin Primes",
-  "index": 10025,
-  "value": "10007",
+  "index": 10050,
+  "value": "10037",
   "digits": 5,
   "matches_found_this_run": 1,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798827450
+  "updated_at_utc": 1798827480
 }
