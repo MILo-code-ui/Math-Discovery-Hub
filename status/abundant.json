@@ -1,10 +1,10 @@
 {
   "family": "abundant",
   "name": "Abundant Numbers",
-  "index": 9525,
-  "value": "9525",
+  "index": 9550,
+  "value": "9550",
   "digits": 4,
   "match_at_last_step": false,
-  "matches": ["9504", "9510", "9516", "9520", "9522"],
-  "updated_at_utc": 1798771626
+  "matches": ["9528", "9534", "9540", "9546", "9548"],
+  "updated_at_utc": 1798771655
 }

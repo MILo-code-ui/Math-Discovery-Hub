@@ -1,10 +1,10 @@
 {
   "family": "harshad",
   "name": "Harshad Numbers",
-  "index": 9500,
-  "value": "9477",
+  "index": 9525,
+  "value": "9522",
   "digits": 4,
-  "matches_found_this_run": 1,
+  "matches_found_this_run": 5,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798771626
+  "updated_at_utc": 1798771655
 }
