@@ -1,10 +1,10 @@
 {
   "family": "cubes",
   "name": "Cube Numbers",
-  "index": 10200,
-  "value": "1061208000000",
+  "index": 10225,
+  "value": "1069030140625",
   "digits": 13,
   "matches_found_this_run": 25,
   "note": "Exact integer sequence/search; bounded to uint64_t for property tests.",
-  "updated_at_utc": 1798846674
+  "updated_at_utc": 1798846704
 }
