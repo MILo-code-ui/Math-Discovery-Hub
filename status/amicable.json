@@ -1,10 +1,10 @@
 {
   "family": "amicable",
   "name": "Amicable Numbers",
-  "index": 10500,
-  "value": "10500",
+  "index": 10525,
+  "value": "10525",
   "digits": 5,
   "pairs_found_this_run": 0,
   "matches": [],
-  "updated_at_utc": 1798861352
+  "updated_at_utc": 1798861382
 }
